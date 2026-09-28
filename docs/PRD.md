@@ -1,8 +1,8 @@
 # Frontier Rail Idle — Product Requirements Document
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** LOCKED BASELINE  
-**Locked:** 27 September 2026  
+**Locked:** 28 September 2026  
 **Working title:** Frontier Rail Idle  
 **Platforms:** iOS + Android  
 **Engine:** Unity 6.6 (`6000.6.3f1`) + C# + URP  
@@ -69,6 +69,37 @@ Free players must be able to progress through the full game. Spending may accele
 
 ### 4.6 Zero-cost-first development
 Do not buy assets, tools or services merely because they are convenient. Spend only when a purchase clearly saves significant development time or directly improves launch quality after the gameplay has been proven.
+
+### 4.7 Validate the economy before polishing it
+Idle progression must be designed and tested as a mathematical system, not tuned only by repeatedly playing builds.
+
+Before substantial content production, progression curves should be modelled in a spreadsheet or equivalent data model covering at least:
+
+- production rates
+- transport throughput
+- upgrade costs
+- milestone multipliers
+- train capacity/speed
+- time-to-upgrade
+- time-to-region milestones
+- offline earnings
+
+The model is a design aid. Versioned game configuration in GitHub remains the implementation source of truth.
+
+### 4.8 Validate cheaply with real players
+Once the first region is coherent enough to represent the intended loop, create a Unity Web build for low-cost external validation.
+
+Initial web validation should:
+
+- cost approximately 0 DKK
+- use a platform such as itch.io or an equivalent low-cost host
+- test whether strangers understand and enjoy the loop
+- gather qualitative feedback before paid user acquisition
+- avoid buying polish merely to make the validation build look finished
+
+If useful after initial validation, broader browser distribution such as CrazyGames may be evaluated separately.
+
+Web validation does **not** replace Android/iOS testing. Frontier Rail Idle remains a mobile-first product, and touch UX, device performance, retention, rewarded ads and IAP must ultimately be validated on real mobile builds.
 
 ---
 
@@ -466,6 +497,14 @@ Analytics must exist before external soft launch so retention, progression and m
 
 Provider is not locked in this PRD.
 
+### Validation builds
+Unity should support two validation tracks:
+
+- **Web build:** cheap early gameplay/economy validation with real players
+- **Mobile builds:** authoritative validation of the intended product experience
+
+A successful browser test is evidence that the loop is promising, not evidence that the mobile product is finished.
+
 ---
 
 ## 21. Launch scope
@@ -521,7 +560,7 @@ User development time is treated as free for project budgeting.
 ### Prototype gate
 Target spend: **0–500 DKK**.
 
-Use placeholders/free assets where necessary. Do not buy visual polish before the core loop works.
+Use placeholders and legally usable free assets where necessary. Verify asset licences before committing/distributing them. Do not buy visual polish before the core loop works.
 
 ### Playable alpha gate
 Cumulative target: **≤2,000 DKK**.
@@ -552,6 +591,7 @@ Designed for evenings/weekends.
 - first region prototype
 - production → train → delivery → income
 - basic upgrades
+- initial economy/balance spreadsheet
 - save/load
 
 ### Month 2
@@ -559,8 +599,10 @@ Designed for evenings/weekends.
 - offline earnings
 - train progression
 - bottleneck guidance
-- second region
 - first real UI pass
+- zero-cost Unity Web validation build
+- first external gameplay/balance feedback
+- continue real-device Android testing
 
 ### Month 3
 - third region
@@ -608,13 +650,24 @@ Required:
 - bottleneck guidance
 - milestone progression
 
-### Gate C — Retention build
+### Gate C — Zero-cost external validation
+Before substantial polish spend, expose the coherent core loop to players outside the development bubble through a web build and/or direct mobile test build.
+
+Pass signals include:
+
+- players understand what to do without developer explanation
+- upgrades feel meaningful
+- obvious progression dead ends are absent
+- players voluntarily continue beyond the first few upgrades
+- feedback indicates the loop itself is enjoyable, not merely the visuals
+
+### Gate D — Retention build
 Before adding substantial monetisation, the game must have enough depth that external testers voluntarily return.
 
-### Gate D — Monetisation
+### Gate E — Monetisation
 Rewarded ads and IAP are added only after the gameplay loop and progression are stable enough to test fairly.
 
-### Gate E — Soft launch
+### Gate F — Soft launch
 No soft launch until:
 
 - analytics works
@@ -695,6 +748,19 @@ Normal implementation details and balance values may change without changing the
 
 ---
 
-## 30. One-sentence definition
+## 30. Change log
+
+### v1.1 — 28 September 2026
+- added spreadsheet/economy modelling as an explicit development requirement
+- added a zero-cost Unity Web validation stage before meaningful polish spend
+- clarified that browser validation complements rather than replaces real mobile testing
+- strengthened free-asset licence discipline
+
+### v1.0 — 27 September 2026
+- initial locked product baseline
+
+---
+
+## 31. One-sentence definition
 
 > **Frontier Rail Idle is a relaxing but deep mobile railway idle/tycoon game where players automate goods transport, upgrade production and trains, collect stronger railway equipment and grow through increasingly rich regions — with fair optional monetisation and a launch scope small enough to build well.**

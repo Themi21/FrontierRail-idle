@@ -521,14 +521,6 @@ Unity should support two validation tracks:
 
 A successful browser test is evidence that the loop is promising, not evidence that the mobile product is finished.
 
-### Validation builds
-Unity should support two validation tracks:
-
-- **Web build:** cheap early gameplay/economy validation with real players
-- **Mobile builds:** authoritative validation of the intended product experience
-
-A successful browser test is evidence that the loop is promising, not evidence that the mobile product is finished.
-
 ---
 
 ## 21. Launch scope

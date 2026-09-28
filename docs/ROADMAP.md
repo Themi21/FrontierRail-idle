@@ -24,7 +24,7 @@ Deliverables:
 
 ## FRI-1 — First Idle Loop
 
-Goal: prove the core loop before building content.
+Goal: prove the core loop before building content, while establishing the smallest reliable simulation foundation.
 
 One tiny scene with:
 
@@ -36,14 +36,22 @@ One tiny scene with:
 - coin payout
 - one meaningful upgrade
 - a minimal economy model/spreadsheet that predicts production, payout, upgrade cost and time-to-upgrade
+- pure C# economy/domain logic for production, delivery and upgrades
+- elapsed-time-based economy calculations that do not depend on Unity frame rate
+- automated tests for the first production/delivery/upgrade rules
+- a small headless balance simulator that can advance the economy faster than real time
 
 The player must visibly experience:
 
 > Produce → Transport → Earn → Upgrade → Faster/More
 
+Technical rule:
+
+> Unity frames drive visuals; elapsed game time drives the economy.
+
 No shop, ads, backend or offline earnings yet.
 
-**Gate:** upgrading feels satisfying enough to make us want one more upgrade.
+**Gate:** upgrading feels satisfying enough to make us want one more upgrade, and the same economy outcome is produced independently of rendering frame rate.
 
 ---
 
@@ -59,8 +67,13 @@ Add:
 - first bottleneck guidance
 - basic production UI
 - first coherent art-direction pass
+- data-driven balance values for production, train throughput, upgrade curves and milestone thresholds
+- simulator scenarios for at least casual and optimisation-heavy progression paths
+- numeric-safety boundary around economy values so the underlying number representation can be changed later without rewriting gameplay
 
-**Gate:** Frontier Valley feels like a small actual idle game, not a tech demo.
+Do not introduce a custom big-number implementation until actual progression ranges justify it.
+
+**Gate:** Frontier Valley feels like a small actual idle game, not a tech demo, and its early progression curve can be reproduced and inspected outside the Unity scene.
 
 ---
 
@@ -89,11 +102,14 @@ Add:
 
 - versioned local save
 - robust load/recovery
-- offline earnings
+- saved authoritative simulation timestamp
+- offline earnings calculated mathematically from elapsed time rather than replaying runtime ticks
+- protection against negative elapsed time and clearly invalid clock jumps
+- offline earning cap/balance configuration
 - return summary
-- offline cap/balance configuration
+- tests covering offline calculation, caps, rounding and boundary cases
 
-**Gate:** closing the game and returning later is reliable and rewarding.
+**Gate:** closing the game and returning later is reliable and rewarding, and long offline periods can be resolved quickly without simulating hours of frame/tick updates.
 
 ---
 
@@ -168,6 +184,15 @@ No forced-ad wall.
 - closed test / limited soft launch
 
 Target: approximately 12–16 weeks, but quality gates override calendar dates.
+
+## Cross-cutting technical rules
+
+- Unity `Update()` / frame rate must not be the authority for production, currency or upgrade progression.
+- Economy progression uses elapsed simulation time and testable pure C# rules.
+- Offline progress is solved mathematically, never by replaying hours of runtime ticks.
+- Large-number support is introduced behind a narrow abstraction only when measured economy ranges require it; avoid premature custom number systems.
+- The headless simulator and spreadsheet are validation tools, not separate games.
+- Balance values should be data-driven and reviewable in GitHub.
 
 ## Scope rule
 

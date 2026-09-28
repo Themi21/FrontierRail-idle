@@ -64,6 +64,25 @@ Add:
 
 ---
 
+## FRI-2V — Zero-Cost Web Validation
+
+Goal: test the real gameplay loop with external players before spending money on polish.
+
+Deliverables:
+
+- make a Unity Web build of the Frontier Valley slice
+- host it using a free or near-free web host
+- let players try it without live developer guidance
+- collect feedback on comprehension, fun, upgrades and pacing
+- compare feedback with the balance model and tune the economy
+- keep testing Android builds on real devices in parallel
+
+Broader browser distribution can be evaluated later if the first test is promising.
+
+**Gate:** external players understand the loop and voluntarily keep upgrading and playing.
+
+---
+
 ## FRI-3 — Persistence & Offline
 
 Add:

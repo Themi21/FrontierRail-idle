@@ -5,8 +5,8 @@ namespace FrontierRail.Runtime
 {
     internal sealed class FirstIdleLoopController : MonoBehaviour
     {
-        private static readonly Vector3 MinePosition = new(-4f, 0.9f, 0f);
-        private static readonly Vector3 TownPosition = new(4f, 0.9f, 0f);
+        private static readonly Vector3 MinePosition = new Vector3(-4f, 0.9f, 0f);
+        private static readonly Vector3 TownPosition = new Vector3(4f, 0.9f, 0f);
 
         private FirstIdleLoopSimulation _simulation;
         private Transform _train;

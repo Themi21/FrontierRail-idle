@@ -73,22 +73,6 @@ Do not buy assets, tools or services merely because they are convenient. Spend o
 ### 4.7 Validate the economy before polishing it
 Idle progression must be designed and tested as a mathematical system, not tuned only by repeatedly playing builds.
 
-Before substantial content production, progression curves should be modelled in a spreadsheet or equivalent data model covering production rates, transport throughput, upgrade costs, milestone multipliers, train capacity/speed, time-to-upgrade, time-to-region milestones and offline earnings.
-
-The model is a design aid. Versioned game configuration in GitHub remains the implementation source of truth.
-
-### 4.8 Validate cheaply with real players
-Once the first region is coherent enough to represent the intended loop, create a Unity Web build for low-cost external validation.
-
-Initial web validation should cost approximately 0 DKK, use a low-cost/free host, test whether strangers understand and enjoy the loop, and gather feedback before paid user acquisition or major polish spend.
-
-Broader browser distribution may be evaluated after initial validation.
-
-Web validation does **not** replace Android/iOS testing. Frontier Rail Idle remains mobile-first, and touch UX, device performance, retention, rewarded ads and IAP must ultimately be validated on real mobile builds.
-
-### 4.7 Validate the economy before polishing it
-Idle progression must be designed and tested as a mathematical system, not tuned only by repeatedly playing builds.
-
 Before substantial content production, progression curves should be modelled in a spreadsheet or equivalent data model covering at least:
 
 - production rates

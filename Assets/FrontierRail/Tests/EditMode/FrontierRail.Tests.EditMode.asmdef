@@ -1,0 +1,21 @@
+{
+  "name": "FrontierRail.Tests.EditMode",
+  "rootNamespace": "FrontierRail.Tests.EditMode",
+  "references": [
+    "FrontierRail.Domain"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "noEngineReferences": false
+}

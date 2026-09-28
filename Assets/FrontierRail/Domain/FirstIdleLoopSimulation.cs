@@ -24,8 +24,15 @@ namespace FrontierRail.Domain
             _config.ProducerUpgradeBaseCost *
             Math.Pow(_config.ProducerUpgradeCostGrowth, State.ProducerLevel - 1);
 
-        public double DeliveryProgress01 =>
-            1d - Math.Clamp(State.SecondsUntilDelivery / _config.DeliveryIntervalSeconds, 0d, 1d);
+        public double DeliveryProgress01
+        {
+            get
+            {
+                var remainingRatio = State.SecondsUntilDelivery / _config.DeliveryIntervalSeconds;
+                var clampedRemainingRatio = Math.Max(0d, Math.Min(1d, remainingRatio));
+                return 1d - clampedRemainingRatio;
+            }
+        }
 
         public double DeliveryIntervalSeconds => _config.DeliveryIntervalSeconds;
 

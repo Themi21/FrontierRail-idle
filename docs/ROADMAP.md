@@ -4,6 +4,8 @@ This roadmap implements the locked PRD in small, testable slices.
 
 ## FRI-0 — Foundation
 
+**Status:** repository foundation merged; Unity project import still outstanding.
+
 Goal: a clean repository and a Unity project that can be safely iterated.
 
 Deliverables:
@@ -33,6 +35,7 @@ One tiny scene with:
 - automatic transport
 - coin payout
 - one meaningful upgrade
+- a minimal economy model/spreadsheet that predicts production, payout, upgrade cost and time-to-upgrade
 
 The player must visibly experience:
 

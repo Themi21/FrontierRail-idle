@@ -24,6 +24,8 @@ Deliverables:
 
 ## FRI-1 — First Idle Loop
 
+**Status:** implementation in progress.
+
 Goal: prove the core loop before building content, while establishing the smallest reliable simulation foundation.
 
 One tiny scene with:

@@ -198,18 +198,18 @@ namespace FrontierRail.Runtime
                 anchorMin: new Vector2(0f, 1f),
                 anchorMax: new Vector2(0f, 1f),
                 pivot: new Vector2(0f, 1f),
-                offsetMin: new Vector2(20f, -260f),
-                offsetMax: new Vector2(390f, -112f));
+                offsetMin: new Vector2(20f, -218f),
+                offsetMax: new Vector2(340f, -112f));
 
             CreateText(
                 "Objective Eyebrow",
                 card.transform,
                 "NEXT GOAL",
-                17,
+                14,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
-                anchorMin: new Vector2(0f, 0.68f),
+                anchorMin: new Vector2(0f, 0.66f),
                 anchorMax: new Vector2(1f, 1f),
                 offsetMin: new Vector2(20f, 0f),
                 offsetMax: new Vector2(-20f, -14f));
@@ -218,7 +218,7 @@ namespace FrontierRail.Runtime
                 "Objective",
                 card.transform,
                 string.Empty,
-                22,
+                18,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Cream,
@@ -237,71 +237,71 @@ namespace FrontierRail.Runtime
                 anchorMin: new Vector2(0.5f, 0f),
                 anchorMax: new Vector2(0.5f, 0f),
                 pivot: new Vector2(0.5f, 0f),
-                offsetMin: new Vector2(-540f, 102f),
-                offsetMax: new Vector2(540f, 336f));
+                offsetMin: new Vector2(-500f, 82f),
+                offsetMax: new Vector2(500f, 230f));
 
             _routeTitleText = CreateText(
                 "Route Title",
                 sheet.transform,
                 string.Empty,
-                18,
+                15,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
-                anchorMin: new Vector2(0f, 0.72f),
-                anchorMax: new Vector2(0.32f, 1f),
-                offsetMin: new Vector2(22f, 0f),
-                offsetMax: new Vector2(0f, -18f));
+                anchorMin: new Vector2(0f, 0.68f),
+                anchorMax: new Vector2(0.34f, 1f),
+                offsetMin: new Vector2(18f, 0f),
+                offsetMax: new Vector2(-6f, -12f));
 
             _routeSubtitleText = CreateText(
                 "Route Subtitle",
                 sheet.transform,
                 string.Empty,
-                27,
+                22,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
                 Cream,
-                anchorMin: new Vector2(0f, 0.42f),
-                anchorMax: new Vector2(0.38f, 0.78f),
-                offsetMin: new Vector2(22f, 0f),
-                offsetMax: new Vector2(0f, 0f));
+                anchorMin: new Vector2(0f, 0.36f),
+                anchorMax: new Vector2(0.34f, 0.72f),
+                offsetMin: new Vector2(18f, 0f),
+                offsetMax: new Vector2(-6f, 0f));
 
             _producerStatText = CreateText(
                 "Producer Stat",
                 sheet.transform,
                 string.Empty,
-                19,
+                15,
                 FontStyle.Bold,
-                TextAnchor.UpperLeft,
+                TextAnchor.MiddleLeft,
                 Cream,
-                anchorMin: new Vector2(0f, 0.15f),
-                anchorMax: new Vector2(0.20f, 0.46f),
-                offsetMin: new Vector2(22f, 0f),
+                anchorMin: new Vector2(0f, 0.05f),
+                anchorMax: new Vector2(0.18f, 0.38f),
+                offsetMin: new Vector2(18f, 0f),
                 offsetMax: Vector2.zero);
 
             _trainStatText = CreateText(
                 "Train Stat",
                 sheet.transform,
                 string.Empty,
-                19,
+                15,
                 FontStyle.Bold,
-                TextAnchor.UpperLeft,
+                TextAnchor.MiddleLeft,
                 Cream,
-                anchorMin: new Vector2(0.20f, 0.15f),
-                anchorMax: new Vector2(0.39f, 0.46f),
-                offsetMin: new Vector2(8f, 0f),
+                anchorMin: new Vector2(0.18f, 0.05f),
+                anchorMax: new Vector2(0.35f, 0.38f),
+                offsetMin: new Vector2(6f, 0f),
                 offsetMax: Vector2.zero);
 
             _cargoText = CreateText(
                 "Cargo Stat",
                 sheet.transform,
                 string.Empty,
-                16,
+                14,
                 FontStyle.Normal,
                 TextAnchor.UpperLeft,
                 Muted,
-                anchorMin: new Vector2(0.39f, 0.50f),
-                anchorMax: new Vector2(0.59f, 0.75f),
+                anchorMin: new Vector2(0.35f, 0.55f),
+                anchorMax: new Vector2(0.61f, 0.82f),
                 offsetMin: new Vector2(12f, 0f),
                 offsetMax: Vector2.zero);
 
@@ -309,12 +309,12 @@ namespace FrontierRail.Runtime
                 "Milestone",
                 sheet.transform,
                 string.Empty,
-                16,
+                14,
                 FontStyle.Normal,
                 TextAnchor.UpperLeft,
                 Muted,
-                anchorMin: new Vector2(0.39f, 0.20f),
-                anchorMax: new Vector2(0.59f, 0.48f),
+                anchorMin: new Vector2(0.35f, 0.27f),
+                anchorMax: new Vector2(0.61f, 0.54f),
                 offsetMin: new Vector2(12f, 0f),
                 offsetMax: Vector2.zero);
 
@@ -322,12 +322,12 @@ namespace FrontierRail.Runtime
                 "Bottleneck",
                 sheet.transform,
                 string.Empty,
-                16,
+                13,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
-                anchorMin: new Vector2(0.39f, 0.02f),
-                anchorMax: new Vector2(0.59f, 0.24f),
+                anchorMin: new Vector2(0.35f, 0.06f),
+                anchorMax: new Vector2(0.61f, 0.28f),
                 offsetMin: new Vector2(12f, 0f),
                 offsetMax: Vector2.zero);
 
@@ -335,11 +335,11 @@ namespace FrontierRail.Runtime
                 "Delivery Progress Background",
                 sheet.transform,
                 ProgressBack,
-                anchorMin: new Vector2(0.39f, 0f),
-                anchorMax: new Vector2(0.59f, 0f),
+                anchorMin: new Vector2(0.35f, 0f),
+                anchorMax: new Vector2(0.61f, 0f),
                 pivot: new Vector2(0f, 0f),
-                offsetMin: new Vector2(12f, 22f),
-                offsetMax: new Vector2(-10f, 32f));
+                offsetMin: new Vector2(12f, 12f),
+                offsetMax: new Vector2(-10f, 20f));
 
             var fillObject = CreatePanel(
                 "Delivery Progress Fill",
@@ -356,14 +356,14 @@ namespace FrontierRail.Runtime
                 "Upgrade Section Label",
                 sheet.transform,
                 "UPGRADES",
-                16,
+                14,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
-                anchorMin: new Vector2(0.60f, 0.84f),
+                anchorMin: new Vector2(0.62f, 0.78f),
                 anchorMax: new Vector2(1f, 1f),
                 offsetMin: new Vector2(12f, 2f),
-                offsetMax: new Vector2(-18f, -8f));
+                offsetMax: new Vector2(-14f, -8f));
 
             _upgradeActions = new GameObject(
                 "Upgrade Actions",
@@ -371,20 +371,20 @@ namespace FrontierRail.Runtime
             _upgradeActions.transform.SetParent(sheet.transform, false);
             StretchRect(
                 _upgradeActions.GetComponent<RectTransform>(),
-                new Vector2(0.60f, 0.08f),
-                new Vector2(1f, 0.82f),
+                new Vector2(0.62f, 0.08f),
+                new Vector2(1f, 0.78f),
                 new Vector2(12f, 0f),
-                new Vector2(-18f, 0f));
+                new Vector2(-14f, 0f));
 
             _producerButton = CreateButton(
                 "Producer Upgrade",
                 _upgradeActions.transform,
                 Green,
                 GreenHover,
-                anchorMin: new Vector2(0f, 0.5f),
-                anchorMax: new Vector2(1f, 1f),
-                offsetMin: new Vector2(0f, 5f),
-                offsetMax: new Vector2(0f, 0f),
+                anchorMin: new Vector2(0f, 0f),
+                anchorMax: new Vector2(0.5f, 1f),
+                offsetMin: Vector2.zero,
+                offsetMax: new Vector2(-4f, 0f),
                 out _producerButtonText);
             _producerButton.onClick.AddListener(UpgradeProducer);
 
@@ -393,10 +393,10 @@ namespace FrontierRail.Runtime
                 _upgradeActions.transform,
                 Gold,
                 GoldHover,
-                anchorMin: new Vector2(0f, 0f),
-                anchorMax: new Vector2(1f, 0.5f),
-                offsetMin: new Vector2(0f, 0f),
-                offsetMax: new Vector2(0f, -5f),
+                anchorMin: new Vector2(0.5f, 0f),
+                anchorMax: new Vector2(1f, 1f),
+                offsetMin: new Vector2(4f, 0f),
+                offsetMax: Vector2.zero,
                 out _trainButtonText);
             _trainButton.onClick.AddListener(UpgradeTrain);
 
@@ -406,10 +406,10 @@ namespace FrontierRail.Runtime
             _unlockAction.transform.SetParent(sheet.transform, false);
             StretchRect(
                 _unlockAction.GetComponent<RectTransform>(),
-                new Vector2(0.60f, 0.18f),
-                new Vector2(1f, 0.82f),
+                new Vector2(0.62f, 0.15f),
+                new Vector2(1f, 0.76f),
                 new Vector2(12f, 0f),
-                new Vector2(-18f, 0f));
+                new Vector2(-14f, 0f));
 
             _unlockButton = CreateButton(
                 "Unlock Route",
@@ -433,8 +433,8 @@ namespace FrontierRail.Runtime
                 anchorMin: new Vector2(0.5f, 0f),
                 anchorMax: new Vector2(0.5f, 0f),
                 pivot: new Vector2(0.5f, 0f),
-                offsetMin: new Vector2(-540f, 18f),
-                offsetMax: new Vector2(540f, 90f));
+                offsetMin: new Vector2(-500f, 18f),
+                offsetMax: new Vector2(500f, 70f));
 
             _routeButtons = new Button[3];
             _routeButtonTexts = new Text[3];
@@ -453,8 +453,8 @@ namespace FrontierRail.Runtime
                     GreenHover,
                     anchorMin: new Vector2(minX, 0f),
                     anchorMax: new Vector2(maxX, 1f),
-                    offsetMin: new Vector2(index == 0 ? 0f : 5f, 0f),
-                    offsetMax: new Vector2(index == 2 ? 0f : -5f, 0f),
+                    offsetMin: new Vector2(index == 0 ? 0f : 4f, 0f),
+                    offsetMax: new Vector2(index == 2 ? 0f : -4f, 0f),
                     out var label);
 
                 button.onClick.AddListener(
@@ -482,7 +482,7 @@ namespace FrontierRail.Runtime
                 "Toast Text",
                 _toastRoot.transform,
                 string.Empty,
-                18,
+                16,
                 FontStyle.Bold,
                 TextAnchor.MiddleCenter,
                 Cream,
@@ -562,12 +562,12 @@ namespace FrontierRail.Runtime
             var trainCost = _simulation.GetTrainUpgradeCost(route.Id);
 
             _producerStatText.text =
-                "PRODUCER LV " + state.ProducerLevel + "\n" +
+                "P" + state.ProducerLevel + "  •  " +
                 production.ToString("0.0") + " " + route.CargoName + "/sec";
 
             _trainStatText.text =
-                "TRAIN LV " + state.TrainLevel + "\n" +
-                FormatNumber(trainCapacity) + " capacity";
+                "T" + state.TrainLevel + "  •  " +
+                FormatNumber(trainCapacity) + " cap.";
 
             _cargoText.text =
                 FormatNumber(state.StoredCargo.Value) +
@@ -603,16 +603,16 @@ namespace FrontierRail.Runtime
                 route.GetTrainCapacity(state.TrainLevel + 1);
 
             _producerButtonText.text =
-                "UPGRADE PRODUCER\n" +
+                "PRODUCER +1\n" +
                 production.ToString("0.0") + " → " +
-                nextProduction.ToString("0.0") + " /sec   •   " +
-                FormatNumber(producerCost.Value) + " coins";
+                nextProduction.ToString("0.0") +
+                "   •   " + FormatNumber(producerCost.Value);
 
             _trainButtonText.text =
-                "UPGRADE TRAIN\n" +
+                "TRAIN +1\n" +
                 FormatNumber(trainCapacity) + " → " +
-                FormatNumber(nextTrainCapacity) + " capacity   •   " +
-                FormatNumber(trainCost.Value) + " coins";
+                FormatNumber(nextTrainCapacity) +
+                "   •   " + FormatNumber(trainCost.Value);
         }
 
         private void UpdateRouteTabs()

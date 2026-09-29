@@ -11,7 +11,7 @@ namespace FrontierRail.Runtime
         private sealed class RouteVisual
         {
             public GameObject Root;
-            public Transform Train;
+            public FreightTrainPresentation Train;
             public Transform Producer;
             public GameObject MilestoneOne;
             public GameObject MilestoneTwo;
@@ -102,11 +102,11 @@ namespace FrontierRail.Runtime
                 var lookAhead = EvaluatePath(visual, lookProgress);
                 var direction = lookAhead - position;
 
-                visual.Train.position = position;
+                visual.Train.Root.position = position;
 
                 if (direction.sqrMagnitude > 0.0001f)
                 {
-                    visual.Train.rotation = Quaternion.LookRotation(
+                    visual.Train.Root.rotation = Quaternion.LookRotation(
                         direction.normalized,
                         Vector3.up);
                 }
@@ -116,10 +116,7 @@ namespace FrontierRail.Runtime
                 visual.Producer.localScale =
                     Vector3.one * producerScale;
 
-                var trainLengthScale =
-                    1f + Mathf.Min(state.TrainLevel - 1, 8) * 0.055f;
-                visual.Train.localScale =
-                    new Vector3(1f, 1f, trainLengthScale);
+                visual.Train.ApplyLevel(state.TrainLevel);
 
                 visual.MilestoneOne.SetActive(
                     state.ProducerLevel >= 5);
@@ -194,7 +191,7 @@ namespace FrontierRail.Runtime
                 waypoints[waypoints.Length - 1],
                 root.transform);
 
-            var train = CreateTrain(
+            var train = FreightTrainPresentation.Create(
                 routeId,
                 waypoints[0],
                 trainColor,
@@ -228,7 +225,7 @@ namespace FrontierRail.Runtime
                 new RouteVisual
                 {
                     Root = root,
-                    Train = train.transform,
+                    Train = train,
                     Producer = producer.transform,
                     MilestoneOne = milestoneOne,
                     MilestoneTwo = milestoneTwo,
@@ -1037,44 +1034,6 @@ namespace FrontierRail.Runtime
                 new Vector3(0.70f, 0.46f, 0.60f),
                 FrontierValleyArtPalette.Timber,
                 root.transform);
-        }
-
-        private static GameObject CreateTrain(
-            RouteId routeId,
-            Vector3 position,
-            Color color,
-            Transform parent)
-        {
-            var root = ProceduralArtFactory.Root(
-                routeId + " Freight Train",
-                position,
-                parent);
-
-            ProceduralArtFactory.SteamLocomotive(
-                "Steam Engine",
-                position,
-                color,
-                root.transform);
-
-            var cargoColor = routeId == RouteId.Timber
-                ? FrontierValleyArtPalette.Timber
-                : routeId == RouteId.Ore
-                    ? FrontierValleyArtPalette.Iron
-                    : FrontierValleyArtPalette.Wheat;
-
-            ProceduralArtFactory.FreightCar(
-                "Freight Car A",
-                position + new Vector3(0f, 0f, -1.48f),
-                cargoColor,
-                root.transform);
-
-            ProceduralArtFactory.FreightCar(
-                "Freight Car B",
-                position + new Vector3(0f, 0f, -2.45f),
-                cargoColor * 0.90f,
-                root.transform);
-
-            return root;
         }
 
         private static GameObject CreateMilestoneOne(

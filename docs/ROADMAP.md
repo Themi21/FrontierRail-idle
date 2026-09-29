@@ -59,7 +59,7 @@ No shop, ads, backend or offline earnings yet.
 
 ## FRI-2 — Frontier Valley Vertical Slice
 
-**Status:** implementation in progress.
+**Status:** gameplay/system slice complete; visual/UX quality pass continues in FRI-2.1.
 
 Add:
 
@@ -78,6 +78,29 @@ Add:
 Do not introduce a custom big-number implementation until actual progression ranges justify it.
 
 **Gate:** Frontier Valley feels like a small actual idle game, not a tech demo, and its early progression curve can be reproduced and inspected outside the Unity scene.
+
+---
+
+## FRI-2.1 — Frontier Valley Visual & UX Pass
+
+**Status:** implementation in progress.
+
+Goal: make Frontier Valley look and read like an actual small railway tycoon before exposing it to external testers.
+
+Add without expanding the economy scope:
+
+- reshape the three straight prototype tracks into a coherent miniature valley network
+- give Timber, Ore and Grain districts distinct visual identities
+- improve the train silhouette and route movement
+- add environment composition such as hills, river, bridge, fields, forest and rock formations
+- replace the three large always-on route cards with a focused selected-route panel and compact route navigation
+- show a contextual next goal so a new player can understand what to do without developer guidance
+- add delivery/upgrade/unlock feedback
+- preserve all FRI-2 deterministic economy and simulator behavior
+
+No paid art packs, new region, persistence, ads or store systems in this slice.
+
+**Gate:** a player can identify the three districts, understand the next action, see trains following believable routes, resolve bottlenecks, and describe the screen as a game rather than a test harness.
 
 ---
 

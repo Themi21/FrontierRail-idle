@@ -18,19 +18,19 @@ namespace FrontierRail.Runtime.Art
         public float Amplitude = 0.08f;
         public float Speed = 1.2f;
 
-        private Vector3 _origin;
+        private Vector3 _localOrigin;
         private float _phase;
 
         private void Awake()
         {
-            _origin = transform.position;
+            _localOrigin = transform.localPosition;
             _phase = transform.position.x * 0.73f + transform.position.z * 0.41f;
         }
 
         private void Update()
         {
             var y = Mathf.Sin(Time.unscaledTime * Speed + _phase) * Amplitude;
-            transform.position = _origin + new Vector3(0f, y, 0f);
+            transform.localPosition = _localOrigin + new Vector3(0f, y, 0f);
         }
     }
 }

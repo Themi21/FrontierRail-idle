@@ -87,25 +87,14 @@ namespace FrontierRail.Runtime.Art
                 wallColor,
                 root.transform);
 
-            var roofY = position.y + bodyScale.y + 0.18f;
-            var halfRoofWidth = bodyScale.x * 0.58f;
-            var roofLength = bodyScale.z * 1.12f;
-
-            Block(
-                "Roof Left",
-                new Vector3(position.x - bodyScale.x * 0.25f, roofY, position.z),
-                new Vector3(halfRoofWidth, 0.16f, roofLength),
+            StylizedMeshFactory.GableRoof(
+                "Gable Roof",
+                position + new Vector3(0f, bodyScale.y, 0f),
+                bodyScale.x * 1.14f,
+                bodyScale.z * 1.14f,
+                Mathf.Max(0.24f, bodyScale.x * 0.28f),
                 roofColor,
-                root.transform,
-                Quaternion.Euler(0f, 0f, 26f));
-
-            Block(
-                "Roof Right",
-                new Vector3(position.x + bodyScale.x * 0.25f, roofY, position.z),
-                new Vector3(halfRoofWidth, 0.16f, roofLength),
-                roofColor,
-                root.transform,
-                Quaternion.Euler(0f, 0f, -26f));
+                root.transform);
 
             Block(
                 "Door",
@@ -270,33 +259,41 @@ namespace FrontierRail.Runtime.Art
 
             if (pine)
             {
-                Sphere(
+                StylizedMeshFactory.Cone(
                     "Pine Crown Lower",
-                    position + new Vector3(0f, 0.78f * scale, 0f),
-                    new Vector3(0.54f, 0.70f, 0.54f) * scale,
+                    position + new Vector3(0f, 0.46f * scale, 0f),
+                    0.52f * scale,
+                    0.82f * scale,
+                    7,
                     FrontierValleyArtPalette.Forest,
                     parent);
 
-                Sphere(
+                StylizedMeshFactory.Cone(
                     "Pine Crown Upper",
-                    position + new Vector3(0f, 1.12f * scale, 0f),
-                    new Vector3(0.38f, 0.52f, 0.38f) * scale,
+                    position + new Vector3(0f, 0.83f * scale, 0f),
+                    0.38f * scale,
+                    0.68f * scale,
+                    7,
                     FrontierValleyArtPalette.ForestLight,
                     parent);
             }
             else
             {
-                Sphere(
-                    "Tree Crown",
-                    position + new Vector3(0f, 0.83f * scale, 0f),
-                    new Vector3(0.60f, 0.72f, 0.60f) * scale,
+                StylizedMeshFactory.Cone(
+                    "Tree Crown Lower",
+                    position + new Vector3(0f, 0.43f * scale, 0f),
+                    0.56f * scale,
+                    0.78f * scale,
+                    8,
                     FrontierValleyArtPalette.Forest,
                     parent);
 
-                Sphere(
-                    "Tree Crown Highlight",
-                    position + new Vector3(-0.12f, 1.05f * scale, -0.06f),
-                    new Vector3(0.34f, 0.38f, 0.34f) * scale,
+                StylizedMeshFactory.Cone(
+                    "Tree Crown Upper",
+                    position + new Vector3(0f, 0.78f * scale, 0f),
+                    0.38f * scale,
+                    0.62f * scale,
+                    8,
                     FrontierValleyArtPalette.ForestLight,
                     parent);
             }

@@ -59,6 +59,8 @@ No shop, ads, backend or offline earnings yet.
 
 ## FRI-2 — Frontier Valley Vertical Slice
 
+**Status:** implementation in progress.
+
 Add:
 
 - several production/destination locations

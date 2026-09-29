@@ -599,12 +599,10 @@ namespace FrontierRail.Runtime
 
                 _routeButtonTexts[index].text = state.IsUnlocked
                     ? route.DisplayName.ToUpperInvariant() +
-                      "
-P" + state.ProducerLevel +
+                      "\nP" + state.ProducerLevel +
                       "   •   T" + state.TrainLevel
                     : route.DisplayName.ToUpperInvariant() +
-                      "
-LOCKED";
+                      "\nLOCKED";
 
                 _routeButtonImages[index].color =
                     route.Id == _selectedRoute

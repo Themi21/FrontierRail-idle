@@ -43,7 +43,7 @@ namespace FrontierRail.Domain
             return new FirstIdleLoopConfig(
                 baseProductionPerSecond: 2d,
                 deliveryIntervalSeconds: 5d,
-                trainCapacity: 20d,
+                trainCapacity: 500d,
                 coinsPerCargo: 2d,
                 producerUpgradeBaseCost: 40d,
                 producerUpgradeCostGrowth: 1.8d,

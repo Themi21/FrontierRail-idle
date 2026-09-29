@@ -17,6 +17,7 @@ namespace FrontierRail.Domain
             RouteId = routeId;
             IsUnlocked = unlocked;
             ProducerLevel = 1;
+            TrainLevel = 1;
             SecondsUntilDelivery = deliveryIntervalSeconds;
             StoredCargo = GameNumber.Zero;
             LastDeliveryCargo = GameNumber.Zero;
@@ -26,6 +27,7 @@ namespace FrontierRail.Domain
         public RouteId RouteId { get; }
         public bool IsUnlocked { get; internal set; }
         public int ProducerLevel { get; internal set; }
+        public int TrainLevel { get; internal set; }
         public GameNumber StoredCargo { get; internal set; }
         public double SecondsUntilDelivery { get; internal set; }
         public GameNumber LastDeliveryCargo { get; internal set; }

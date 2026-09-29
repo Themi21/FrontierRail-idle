@@ -51,7 +51,7 @@ FRI-2 expands the single loop into three sequential routes. All gameplay math co
 | Mountain Ore | no | 350 | 1.4 ore/sec | 6 sec | 150 | 5 coins/ore | 120 |
 | Prairie Freight | no | 1,400 | 4 grain/sec | 5 sec | 220 | 3 coins/grain | 300 |
 
-Producer upgrades use route-specific cost and production growth. All three routes have automatic production milestones at levels 5 and 10; each milestone multiplies that route's production by ×2.
+Producer upgrades use route-specific cost and production growth. All three routes have automatic production milestones at levels 5 and 10; each milestone multiplies that route's production by ×2.\n\nTrain capacity is also upgradeable so a detected transport bottleneck always has an immediate player action. Capacity doubles per train level. Starting train-upgrade costs are 500 coins for Timber, 900 for Ore and 1,800 for Grain; each subsequent train upgrade costs ×2.
 
 Unlock order is deliberately explicit:
 
@@ -59,8 +59,7 @@ Unlock order is deliberately explicit:
 
 The headless simulator now supports two deterministic progression paths:
 
-- **Casual:** unlocks routes when affordable and keeps a reserve toward the next route before buying more building upgrades.
-- **Optimization-heavy:** compares affordable production gain per coin across upgrades and route unlocks.
+- **Casual:** unlocks routes when affordable, upgrades a train when its route is capacity-bottlenecked, and otherwise keeps a reserve toward the next route before buying more producer upgrades.\n- **Optimization-heavy:** compares effective income gain per coin across producer upgrades, train-capacity upgrades and route unlocks.
 
 These strategies are not player AI and are not intended to be perfectly optimal. They are repeatable balance probes used to catch obvious progression stalls and compare tuning changes.
 

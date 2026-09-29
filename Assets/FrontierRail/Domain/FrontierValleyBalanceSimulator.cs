@@ -17,13 +17,15 @@ namespace FrontierRail.Domain
             GameNumber coins,
             int routesUnlocked,
             int totalUpgradesPurchased,
-            IReadOnlyDictionary<RouteId, int> routeLevels)
+            IReadOnlyDictionary<RouteId, int> routeLevels,
+            IReadOnlyDictionary<RouteId, int> trainLevels)
         {
             SimulatedSeconds = simulatedSeconds;
             Coins = coins;
             RoutesUnlocked = routesUnlocked;
             TotalUpgradesPurchased = totalUpgradesPurchased;
             RouteLevels = routeLevels;
+            TrainLevels = trainLevels;
         }
 
         public double SimulatedSeconds { get; }
@@ -31,10 +33,24 @@ namespace FrontierRail.Domain
         public int RoutesUnlocked { get; }
         public int TotalUpgradesPurchased { get; }
         public IReadOnlyDictionary<RouteId, int> RouteLevels { get; }
+        public IReadOnlyDictionary<RouteId, int> TrainLevels { get; }
     }
 
     public static class FrontierValleyBalanceSimulator
     {
+        private enum UpgradeActionKind
+        {
+            Producer = 0,
+            Train = 1
+        }
+
+        private sealed class UpgradeCandidate
+        {
+            public FrontierValleyRouteConfig Route;
+            public UpgradeActionKind Kind;
+            public double Score;
+        }
+
         public static FrontierValleyBalanceReport Run(
             FrontierValleyConfig config,
             double durationSeconds,
@@ -76,7 +92,8 @@ namespace FrontierRail.Domain
                 simulation.State.Coins,
                 simulation.State.Routes.Count(route => route.IsUnlocked),
                 totalUpgrades,
-                simulation.State.Routes.ToDictionary(route => route.RouteId, route => route.ProducerLevel));
+                simulation.State.Routes.ToDictionary(route => route.RouteId, route => route.ProducerLevel),
+                simulation.State.Routes.ToDictionary(route => route.RouteId, route => route.TrainLevel));
         }
 
         private static int ApplyCasualDecision(FrontierValleySimulation simulation)
@@ -89,9 +106,24 @@ namespace FrontierRail.Domain
                 }
             }
 
+            foreach (var route in simulation.Config.Routes)
+            {
+                if (simulation.GetBottleneck(route.Id) != BottleneckKind.TrainCapacity)
+                {
+                    continue;
+                }
+
+                var cost = simulation.GetTrainUpgradeCost(route.Id);
+                if (simulation.State.Coins.CanAfford(cost))
+                {
+                    return simulation.TryUpgradeTrain(route.Id) ? 1 : 0;
+                }
+            }
+
             var nextUnlock = simulation.Config.Routes
                 .Where(route => !simulation.State.GetRoute(route.Id).IsUnlocked)
-                .Where(route => !route.RequiredRoute.HasValue || simulation.State.GetRoute(route.RequiredRoute.Value).IsUnlocked)
+                .Where(route => !route.RequiredRoute.HasValue ||
+                    simulation.State.GetRoute(route.RequiredRoute.Value).IsUnlocked)
                 .OrderBy(route => route.UnlockCost.Value)
                 .FirstOrDefault();
 
@@ -102,7 +134,7 @@ namespace FrontierRail.Domain
 
             foreach (var route in unlockedRoutes)
             {
-                var cost = simulation.GetUpgradeCost(route.Id);
+                var cost = simulation.GetProducerUpgradeCost(route.Id);
 
                 if (!simulation.State.Coins.CanAfford(cost))
                 {
@@ -128,8 +160,28 @@ namespace FrontierRail.Domain
 
         private static int ApplyOptimizationDecision(FrontierValleySimulation simulation)
         {
-            FrontierValleyRouteConfig bestUpgrade = null;
-            var bestScore = double.MinValue;
+            var bestUpgrade = FindBestUpgrade(simulation);
+            var bestUnlock = FindBestUnlock(simulation);
+
+            if (bestUnlock != null && (bestUpgrade == null || bestUnlock.Score >= bestUpgrade.Score))
+            {
+                simulation.TryUnlock(bestUnlock.Route.Id);
+                return 0;
+            }
+
+            if (bestUpgrade == null)
+            {
+                return 0;
+            }
+
+            return bestUpgrade.Kind == UpgradeActionKind.Producer
+                ? (simulation.TryUpgradeProducer(bestUpgrade.Route.Id) ? 1 : 0)
+                : (simulation.TryUpgradeTrain(bestUpgrade.Route.Id) ? 1 : 0);
+        }
+
+        private static UpgradeCandidate FindBestUpgrade(FrontierValleySimulation simulation)
+        {
+            UpgradeCandidate best = null;
 
             foreach (var route in simulation.Config.Routes)
             {
@@ -140,26 +192,41 @@ namespace FrontierRail.Domain
                     continue;
                 }
 
-                var cost = simulation.GetUpgradeCost(route.Id);
+                var currentRate = GetEffectiveIncomePerSecond(route, state.ProducerLevel, state.TrainLevel);
 
-                if (!simulation.State.Coins.CanAfford(cost))
+                var producerCost = simulation.GetProducerUpgradeCost(route.Id);
+                if (simulation.State.Coins.CanAfford(producerCost))
                 {
-                    continue;
+                    var nextRate = GetEffectiveIncomePerSecond(route, state.ProducerLevel + 1, state.TrainLevel);
+                    var score = (nextRate - currentRate) / Math.Max(1d, producerCost.Value);
+                    best = PickBetter(best, new UpgradeCandidate
+                    {
+                        Route = route,
+                        Kind = UpgradeActionKind.Producer,
+                        Score = score
+                    });
                 }
 
-                var currentRate = route.GetProductionPerSecond(state.ProducerLevel) * route.CoinsPerCargo;
-                var nextRate = route.GetProductionPerSecond(state.ProducerLevel + 1) * route.CoinsPerCargo;
-                var score = (nextRate - currentRate) / Math.Max(1d, cost.Value);
-
-                if (score > bestScore)
+                var trainCost = simulation.GetTrainUpgradeCost(route.Id);
+                if (simulation.State.Coins.CanAfford(trainCost))
                 {
-                    bestScore = score;
-                    bestUpgrade = route;
+                    var nextRate = GetEffectiveIncomePerSecond(route, state.ProducerLevel, state.TrainLevel + 1);
+                    var score = (nextRate - currentRate) / Math.Max(1d, trainCost.Value);
+                    best = PickBetter(best, new UpgradeCandidate
+                    {
+                        Route = route,
+                        Kind = UpgradeActionKind.Train,
+                        Score = score
+                    });
                 }
             }
 
-            FrontierValleyRouteConfig bestUnlock = null;
-            var bestUnlockScore = double.MinValue;
+            return best != null && best.Score > 0d ? best : null;
+        }
+
+        private static UpgradeCandidate FindBestUnlock(FrontierValleySimulation simulation)
+        {
+            UpgradeCandidate best = null;
 
             foreach (var route in simulation.Config.Routes)
             {
@@ -170,23 +237,33 @@ namespace FrontierRail.Domain
                     continue;
                 }
 
-                var score = (route.BaseProductionPerSecond * route.CoinsPerCargo) /
-                    Math.Max(1d, route.UnlockCost.Value);
+                var initialRate = GetEffectiveIncomePerSecond(route, producerLevel: 1, trainLevel: 1);
+                var score = initialRate / Math.Max(1d, route.UnlockCost.Value);
 
-                if (score > bestUnlockScore)
+                best = PickBetter(best, new UpgradeCandidate
                 {
-                    bestUnlockScore = score;
-                    bestUnlock = route;
-                }
+                    Route = route,
+                    Kind = UpgradeActionKind.Producer,
+                    Score = score
+                });
             }
 
-            if (bestUnlock != null && bestUnlockScore >= bestScore)
-            {
-                simulation.TryUnlock(bestUnlock.Id);
-                return 0;
-            }
+            return best;
+        }
 
-            return bestUpgrade != null && simulation.TryUpgradeProducer(bestUpgrade.Id) ? 1 : 0;
+        private static UpgradeCandidate PickBetter(UpgradeCandidate current, UpgradeCandidate candidate)
+        {
+            return current == null || candidate.Score > current.Score ? candidate : current;
+        }
+
+        private static double GetEffectiveIncomePerSecond(
+            FrontierValleyRouteConfig route,
+            int producerLevel,
+            int trainLevel)
+        {
+            var productionPerSecond = route.GetProductionPerSecond(producerLevel);
+            var transportPerSecond = route.GetTrainCapacity(trainLevel) / route.DeliveryIntervalSeconds;
+            return Math.Min(productionPerSecond, transportPerSecond) * route.CoinsPerCargo;
         }
     }
 }

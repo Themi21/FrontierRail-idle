@@ -17,11 +17,13 @@ namespace FrontierRail.Runtime
             public Vector3 End;
         }
 
-        private readonly Dictionary<RouteId, RouteVisual> _routes = new Dictionary<RouteId, RouteVisual>();
+        private readonly Dictionary<RouteId, RouteVisual> _routes =
+            new Dictionary<RouteId, RouteVisual>();
 
         public void Build()
         {
             CreateEnvironment();
+
             CreateRoute(
                 RouteId.Timber,
                 z: -2.3f,
@@ -63,8 +65,12 @@ namespace FrontierRail.Runtime
                 var progress = (float)simulation.GetDeliveryProgress01(routeConfig.Id);
                 visual.Train.position = Vector3.Lerp(visual.Start, visual.End, progress);
 
-                var scale = 1f + Mathf.Min(state.ProducerLevel - 1, 12) * 0.035f;
-                visual.Producer.localScale = new Vector3(scale, scale, scale);
+                var producerScale = 1f + Mathf.Min(state.ProducerLevel - 1, 12) * 0.035f;
+                visual.Producer.localScale =
+                    new Vector3(producerScale, producerScale, producerScale);
+
+                var trainLengthScale = 1f + Mathf.Min(state.TrainLevel - 1, 8) * 0.12f;
+                visual.Train.localScale = new Vector3(trainLengthScale, 1f, 1f);
 
                 visual.MilestoneOne.SetActive(state.ProducerLevel >= 5);
                 visual.MilestoneTwo.SetActive(state.ProducerLevel >= 10);
@@ -127,8 +133,17 @@ namespace FrontierRail.Runtime
                 new Color(0.25f, 0.27f, 0.29f),
                 root.transform);
 
-            var producer = CreateBuilding("Producer", start + new Vector3(0f, 0.65f, 0f), producerColor, root.transform);
-            CreateBuilding("Destination", end + new Vector3(0f, 0.65f, 0f), destinationColor, root.transform);
+            var producer = CreateBuilding(
+                "Producer",
+                start + new Vector3(0f, 0.65f, 0f),
+                producerColor,
+                root.transform);
+
+            CreateBuilding(
+                "Destination",
+                end + new Vector3(0f, 0.65f, 0f),
+                destinationColor,
+                root.transform);
 
             var train = CreateTrain(start, trainColor, root.transform);
 
@@ -160,7 +175,11 @@ namespace FrontierRail.Runtime
             });
         }
 
-        private static GameObject CreateBuilding(string name, Vector3 position, Color color, Transform parent)
+        private static GameObject CreateBuilding(
+            string name,
+            Vector3 position,
+            Color color,
+            Transform parent)
         {
             var root = new GameObject(name);
             root.transform.SetParent(parent, true);
@@ -184,7 +203,10 @@ namespace FrontierRail.Runtime
             return root;
         }
 
-        private static GameObject CreateTrain(Vector3 position, Color color, Transform parent)
+        private static GameObject CreateTrain(
+            Vector3 position,
+            Color color,
+            Transform parent)
         {
             var root = new GameObject("Train");
             root.transform.SetParent(parent, true);

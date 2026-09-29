@@ -58,7 +58,7 @@ namespace FrontierRail.Runtime
         {
             var margin = 12f;
             var gap = 10f;
-            var cardHeight = Mathf.Min(176f, Screen.height * 0.38f);
+            var cardHeight = Mathf.Min(216f, Screen.height * 0.42f);
             var y = Screen.height - cardHeight - margin;
             var width = (Screen.width - margin * 2f - gap * 2f) / 3f;
 
@@ -93,7 +93,6 @@ namespace FrontierRail.Runtime
                         ? $"{route.ProducerName} → {route.DestinationName}"
                         : "Unlock the previous route first",
                     _bodyStyle);
-                y += 42f;
 
                 var previousUnlockGuiEnabled = GUI.enabled;
                 GUI.enabled = _simulation.CanUnlock(route.Id);
@@ -111,49 +110,70 @@ namespace FrontierRail.Runtime
             }
 
             var production = _simulation.GetProductionPerSecond(route.Id);
+            var trainCapacity = _simulation.GetTrainCapacity(route.Id);
             var nextMilestone = route.GetNextMilestoneLevel(state.ProducerLevel);
 
             GUI.Label(
-                new Rect(x, y, contentWidth, 24f),
-                $"Lv {state.ProducerLevel}  •  {production:0.0} {route.CargoName}/sec",
+                new Rect(x, y, contentWidth, 23f),
+                $"Producer Lv {state.ProducerLevel}  •  {production:0.0} {route.CargoName}/sec",
                 _bodyStyle);
-            y += 23f;
+            y += 22f;
 
             GUI.Label(
-                new Rect(x, y, contentWidth, 22f),
-                $"Waiting {state.StoredCargo.Value:0}  •  Train {route.TrainCapacity:0}",
+                new Rect(x, y, contentWidth, 21f),
+                $"Train Lv {state.TrainLevel}  •  Capacity {trainCapacity:0}",
                 _smallStyle);
             y += 20f;
 
             GUI.Label(
-                new Rect(x, y, contentWidth, 22f),
+                new Rect(x, y, contentWidth, 21f),
+                $"Waiting {state.StoredCargo.Value:0}",
+                _smallStyle);
+            y += 20f;
+
+            GUI.Label(
+                new Rect(x, y, contentWidth, 21f),
                 nextMilestone.HasValue
                     ? $"Next milestone: Lv {nextMilestone.Value} (×{route.MilestoneProductionMultiplier:0.#})"
                     : "Milestones complete",
                 _smallStyle);
-            y += 22f;
+            y += 21f;
 
             if (_simulation.GetBottleneck(route.Id) == BottleneckKind.TrainCapacity)
             {
                 GUI.Label(
                     new Rect(x, y, contentWidth, 24f),
-                    "Bottleneck: train is too small",
+                    "Bottleneck: upgrade the train",
                     _warningStyle);
             }
 
-            var cost = _simulation.GetUpgradeCost(route.Id);
-            var oldEnabled = GUI.enabled;
-            GUI.enabled = _simulation.State.Coins.CanAfford(cost);
+            var producerCost = _simulation.GetProducerUpgradeCost(route.Id);
+            var trainCost = _simulation.GetTrainUpgradeCost(route.Id);
+            var buttonGap = 6f;
+            var buttonWidth = (contentWidth - buttonGap) / 2f;
+            var buttonY = rect.yMax - 50f;
 
+            var previousGuiEnabled = GUI.enabled;
+
+            GUI.enabled = _simulation.State.Coins.CanAfford(producerCost);
             if (GUI.Button(
-                new Rect(x, rect.yMax - 50f, contentWidth, 38f),
-                $"Upgrade {route.ProducerName} — {cost.Value:0}",
+                new Rect(x, buttonY, buttonWidth, 38f),
+                $"Producer +1 — {producerCost.Value:0}",
                 _buttonStyle))
             {
                 _simulation.TryUpgradeProducer(route.Id);
             }
 
-            GUI.enabled = oldEnabled;
+            GUI.enabled = _simulation.State.Coins.CanAfford(trainCost);
+            if (GUI.Button(
+                new Rect(x + buttonWidth + buttonGap, buttonY, buttonWidth, 38f),
+                $"Train +1 — {trainCost.Value:0}",
+                _buttonStyle))
+            {
+                _simulation.TryUpgradeTrain(route.Id);
+            }
+
+            GUI.enabled = previousGuiEnabled;
         }
 
         private void EnsureStyles()
@@ -197,7 +217,7 @@ namespace FrontierRail.Runtime
 
             _buttonStyle = new GUIStyle(GUI.skin.button)
             {
-                fontSize = 14,
+                fontSize = 12,
                 fontStyle = FontStyle.Bold
             };
 

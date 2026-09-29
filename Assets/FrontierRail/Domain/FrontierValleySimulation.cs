@@ -49,10 +49,22 @@ namespace FrontierRail.Domain
             return _config.GetRoute(routeId).GetProductionPerSecond(state.ProducerLevel);
         }
 
-        public GameNumber GetUpgradeCost(RouteId routeId)
+        public GameNumber GetProducerUpgradeCost(RouteId routeId)
         {
             var state = State.GetRoute(routeId);
-            return _config.GetRoute(routeId).GetUpgradeCost(state.ProducerLevel);
+            return _config.GetRoute(routeId).GetProducerUpgradeCost(state.ProducerLevel);
+        }
+
+        public double GetTrainCapacity(RouteId routeId)
+        {
+            var state = State.GetRoute(routeId);
+            return _config.GetRoute(routeId).GetTrainCapacity(state.TrainLevel);
+        }
+
+        public GameNumber GetTrainUpgradeCost(RouteId routeId)
+        {
+            var state = State.GetRoute(routeId);
+            return _config.GetRoute(routeId).GetTrainUpgradeCost(state.TrainLevel);
         }
 
         public double GetDeliveryProgress01(RouteId routeId)
@@ -106,7 +118,7 @@ namespace FrontierRail.Domain
                 return false;
             }
 
-            var cost = GetUpgradeCost(routeId);
+            var cost = GetProducerUpgradeCost(routeId);
 
             if (!State.Coins.CanAfford(cost))
             {
@@ -115,6 +127,27 @@ namespace FrontierRail.Domain
 
             State.Coins = State.Coins.Spend(cost);
             state.ProducerLevel++;
+            return true;
+        }
+
+        public bool TryUpgradeTrain(RouteId routeId)
+        {
+            var state = State.GetRoute(routeId);
+
+            if (!state.IsUnlocked)
+            {
+                return false;
+            }
+
+            var cost = GetTrainUpgradeCost(routeId);
+
+            if (!State.Coins.CanAfford(cost))
+            {
+                return false;
+            }
+
+            State.Coins = State.Coins.Spend(cost);
+            state.TrainLevel++;
             return true;
         }
 
@@ -128,7 +161,7 @@ namespace FrontierRail.Domain
                 return BottleneckKind.None;
             }
 
-            return state.StoredCargo.Value > config.TrainCapacity * 1.25d
+            return state.StoredCargo.Value > GetTrainCapacity(routeId) * 1.25d
                 ? BottleneckKind.TrainCapacity
                 : BottleneckKind.None;
         }
@@ -169,7 +202,9 @@ namespace FrontierRail.Domain
             FrontierValleyRouteConfig config,
             FrontierValleyRouteState state)
         {
-            var delivered = Math.Min(state.StoredCargo.Value, config.TrainCapacity);
+            var delivered = Math.Min(
+                state.StoredCargo.Value,
+                config.GetTrainCapacity(state.TrainLevel));
 
             state.StoredCargo = GameNumber.FromNonNegative(
                 Math.Max(0d, state.StoredCargo.Value - delivered));

@@ -31,6 +31,9 @@ namespace FrontierRail.Domain
             double producerUpgradeBaseCost,
             double producerUpgradeCostGrowth,
             double producerProductionMultiplierPerLevel,
+            double trainUpgradeBaseCost,
+            double trainUpgradeCostGrowth,
+            double trainCapacityMultiplierPerLevel,
             int[] milestoneLevels,
             double milestoneProductionMultiplier)
         {
@@ -48,10 +51,20 @@ namespace FrontierRail.Domain
             CoinsPerCargo = RequirePositive(coinsPerCargo, nameof(coinsPerCargo));
             ProducerUpgradeBaseCost = GameNumber.FromNonNegative(
                 RequirePositive(producerUpgradeBaseCost, nameof(producerUpgradeBaseCost)));
-            ProducerUpgradeCostGrowth = RequireAtLeastOne(producerUpgradeCostGrowth, nameof(producerUpgradeCostGrowth));
+            ProducerUpgradeCostGrowth = RequireAtLeastOne(
+                producerUpgradeCostGrowth,
+                nameof(producerUpgradeCostGrowth));
             ProducerProductionMultiplierPerLevel = RequireAtLeastOne(
                 producerProductionMultiplierPerLevel,
                 nameof(producerProductionMultiplierPerLevel));
+            TrainUpgradeBaseCost = GameNumber.FromNonNegative(
+                RequirePositive(trainUpgradeBaseCost, nameof(trainUpgradeBaseCost)));
+            TrainUpgradeCostGrowth = RequireAtLeastOne(
+                trainUpgradeCostGrowth,
+                nameof(trainUpgradeCostGrowth));
+            TrainCapacityMultiplierPerLevel = RequireGreaterThanOne(
+                trainCapacityMultiplierPerLevel,
+                nameof(trainCapacityMultiplierPerLevel));
             MilestoneProductionMultiplier = RequireAtLeastOne(
                 milestoneProductionMultiplier,
                 nameof(milestoneProductionMultiplier));
@@ -87,6 +100,9 @@ namespace FrontierRail.Domain
         public GameNumber ProducerUpgradeBaseCost { get; }
         public double ProducerUpgradeCostGrowth { get; }
         public double ProducerProductionMultiplierPerLevel { get; }
+        public GameNumber TrainUpgradeBaseCost { get; }
+        public double TrainUpgradeCostGrowth { get; }
+        public double TrainCapacityMultiplierPerLevel { get; }
         public double MilestoneProductionMultiplier { get; }
         public IReadOnlyList<int> MilestoneLevels => _milestoneLevels;
 
@@ -104,14 +120,37 @@ namespace FrontierRail.Domain
             return BaseProductionPerSecond * normalGrowth * milestoneGrowth;
         }
 
-        public GameNumber GetUpgradeCost(int producerLevel)
+        public GameNumber GetProducerUpgradeCost(int producerLevel)
         {
             if (producerLevel < 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(producerLevel));
             }
 
-            var value = ProducerUpgradeBaseCost.Value * Math.Pow(ProducerUpgradeCostGrowth, producerLevel - 1);
+            var value = ProducerUpgradeBaseCost.Value *
+                Math.Pow(ProducerUpgradeCostGrowth, producerLevel - 1);
+            return GameNumber.FromNonNegative(value);
+        }
+
+        public double GetTrainCapacity(int trainLevel)
+        {
+            if (trainLevel < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(trainLevel));
+            }
+
+            return TrainCapacity * Math.Pow(TrainCapacityMultiplierPerLevel, trainLevel - 1);
+        }
+
+        public GameNumber GetTrainUpgradeCost(int trainLevel)
+        {
+            if (trainLevel < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(trainLevel));
+            }
+
+            var value = TrainUpgradeBaseCost.Value *
+                Math.Pow(TrainUpgradeCostGrowth, trainLevel - 1);
             return GameNumber.FromNonNegative(value);
         }
 
@@ -157,6 +196,16 @@ namespace FrontierRail.Domain
 
             return value;
         }
+
+        private static double RequireGreaterThanOne(double value, string paramName)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value) || value <= 1d)
+            {
+                throw new ArgumentOutOfRangeException(paramName, value, "Value must be finite and greater than one.");
+            }
+
+            return value;
+        }
     }
 
     public sealed class FrontierValleyConfig
@@ -184,9 +233,12 @@ namespace FrontierRail.Domain
 
             foreach (var route in _routes)
             {
-                if (route.RequiredRoute.HasValue && !_routes.Any(candidate => candidate.Id == route.RequiredRoute.Value))
+                if (route.RequiredRoute.HasValue &&
+                    !_routes.Any(candidate => candidate.Id == route.RequiredRoute.Value))
                 {
-                    throw new ArgumentException("Every required route must exist in the configuration.", nameof(routes));
+                    throw new ArgumentException(
+                        "Every required route must exist in the configuration.",
+                        nameof(routes));
                 }
             }
         }
@@ -225,6 +277,9 @@ namespace FrontierRail.Domain
                     producerUpgradeBaseCost: 40d,
                     producerUpgradeCostGrowth: 1.72d,
                     producerProductionMultiplierPerLevel: 1.35d,
+                    trainUpgradeBaseCost: 500d,
+                    trainUpgradeCostGrowth: 2d,
+                    trainCapacityMultiplierPerLevel: 2d,
                     milestoneLevels: new[] { 5, 10 },
                     milestoneProductionMultiplier: 2d),
 
@@ -244,6 +299,9 @@ namespace FrontierRail.Domain
                     producerUpgradeBaseCost: 120d,
                     producerUpgradeCostGrowth: 1.78d,
                     producerProductionMultiplierPerLevel: 1.4d,
+                    trainUpgradeBaseCost: 900d,
+                    trainUpgradeCostGrowth: 2d,
+                    trainCapacityMultiplierPerLevel: 2d,
                     milestoneLevels: new[] { 5, 10 },
                     milestoneProductionMultiplier: 2d),
 
@@ -263,6 +321,9 @@ namespace FrontierRail.Domain
                     producerUpgradeBaseCost: 300d,
                     producerUpgradeCostGrowth: 1.82d,
                     producerProductionMultiplierPerLevel: 1.34d,
+                    trainUpgradeBaseCost: 1800d,
+                    trainUpgradeCostGrowth: 2d,
+                    trainCapacityMultiplierPerLevel: 2d,
                     milestoneLevels: new[] { 5, 10 },
                     milestoneProductionMultiplier: 2d)
             });

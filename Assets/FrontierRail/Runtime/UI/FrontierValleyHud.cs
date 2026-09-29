@@ -283,7 +283,7 @@ namespace FrontierRail.Runtime
                 "Train Stat",
                 sheet.transform,
                 string.Empty,
-                17,
+                19,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Cream,
@@ -296,7 +296,7 @@ namespace FrontierRail.Runtime
                 "Cargo Stat",
                 sheet.transform,
                 string.Empty,
-                15,
+                16,
                 FontStyle.Normal,
                 TextAnchor.UpperLeft,
                 Muted,
@@ -309,7 +309,7 @@ namespace FrontierRail.Runtime
                 "Milestone",
                 sheet.transform,
                 string.Empty,
-                15,
+                16,
                 FontStyle.Normal,
                 TextAnchor.UpperLeft,
                 Muted,
@@ -322,7 +322,7 @@ namespace FrontierRail.Runtime
                 "Bottleneck",
                 sheet.transform,
                 string.Empty,
-                15,
+                16,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
@@ -360,7 +360,7 @@ namespace FrontierRail.Runtime
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
-                anchorMin: new Vector2(0.60f, 0.86f),
+                anchorMin: new Vector2(0.60f, 0.84f),
                 anchorMax: new Vector2(1f, 1f),
                 offsetMin: new Vector2(12f, 2f),
                 offsetMax: new Vector2(-18f, -8f));
@@ -372,7 +372,7 @@ namespace FrontierRail.Runtime
             StretchRect(
                 _upgradeActions.GetComponent<RectTransform>(),
                 new Vector2(0.60f, 0.08f),
-                new Vector2(1f, 0.92f),
+                new Vector2(1f, 0.82f),
                 new Vector2(12f, 0f),
                 new Vector2(-18f, 0f));
 
@@ -391,8 +391,8 @@ namespace FrontierRail.Runtime
             _trainButton = CreateButton(
                 "Train Upgrade",
                 _upgradeActions.transform,
-                Green,
-                GreenHover,
+                Gold,
+                GoldHover,
                 anchorMin: new Vector2(0f, 0f),
                 anchorMax: new Vector2(1f, 0.5f),
                 offsetMin: new Vector2(0f, 0f),
@@ -406,7 +406,7 @@ namespace FrontierRail.Runtime
             _unlockAction.transform.SetParent(sheet.transform, false);
             StretchRect(
                 _unlockAction.GetComponent<RectTransform>(),
-                new Vector2(0.62f, 0.18f),
+                new Vector2(0.60f, 0.18f),
                 new Vector2(1f, 0.82f),
                 new Vector2(12f, 0f),
                 new Vector2(-18f, 0f));
@@ -595,7 +595,7 @@ namespace FrontierRail.Runtime
             _producerButton.interactable = _simulation.State.Coins.CanAfford(producerCost);
             _trainButton.interactable = _simulation.State.Coins.CanAfford(trainCost);
             ApplyButtonVisual(_producerButton, _producerButton.interactable, isGold: false);
-            ApplyButtonVisual(_trainButton, _trainButton.interactable, isGold: false);
+            ApplyButtonVisual(_trainButton, _trainButton.interactable, isGold: true);
 
             var nextProduction =
                 route.GetProductionPerSecond(state.ProducerLevel + 1);

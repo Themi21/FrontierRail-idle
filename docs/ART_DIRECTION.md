@@ -80,3 +80,19 @@ Before external validation, a normal gameplay screenshot should satisfy all of t
 - The image contains enough atmosphere and composition that it can be fairly compared with the concept art.
 
 Failing this gate does not mean adding more random props. It means identifying the largest remaining visual gap and deciding whether code/procedural art is still the cheapest solution or whether a targeted asset purchase is now justified.
+
+
+## UI and train presentation
+
+The management UI is part of the game's visual identity, not a developer overlay.
+
+The permanent HUD should:
+
+- preserve a large uninterrupted view of the miniature railway world
+- use a compact top bar, small contextual objective card and a bottom management sheet
+- keep producer upgrades, train upgrades and route unlocks visually distinct
+- make disabled actions visibly unavailable without hiding their future cost
+- use consistent warm cream/gold/green tones that belong to the Frontier Valley art direction
+- avoid large opaque cards covering the main town
+
+Train progression must also be readable in the world. Early train-level upgrades should add visible freight capacity, starting with additional freight cars rather than stretching the locomotive geometry. Higher-tier train identity remains a later FRI-4 concern.

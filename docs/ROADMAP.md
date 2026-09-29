@@ -181,7 +181,7 @@ This slice does not add another region or more economic systems. It raises the q
 
 ## FRI-2.4b — UI Readability & Visual Hierarchy
 
-**Status:** implementation in progress.
+**Status:** readability improvements implemented; footprint correction continues in FRI-2.4c.
 
 Goal: correct the first uGUI pass after in-engine review showed that the structure improved while legibility and upgrade prominence regressed.
 
@@ -199,6 +199,27 @@ Deliverables:
 - do not expand gameplay scope or add more map decoration in this correction
 
 **Gate:** at normal Game-view size, the player can immediately identify the selected route, producer output, train capacity, next useful action, upgrade effect and cost without leaning in or relying on developer knowledge.
+
+---
+
+## FRI-2.4c — Compact Management Dock
+
+**Status:** implementation in progress.
+
+Goal: preserve the readability gains from FRI-2.4b while returning the miniature railway world to visual priority.
+
+Deliverables:
+
+- reduce the selected-route management surface from a large lower-screen block to a compact bottom dock
+- reduce the objective card footprint while keeping the next action legible
+- keep route selection in a single compact bottom row
+- place producer and train upgrades side-by-side instead of vertically stacking them
+- keep current → next upgrade values and prices visible
+- compress producer/train stats without hiding the core information
+- preserve route unlock, delivery progress, milestone and bottleneck behavior
+- do not add new gameplay or environment content in this correction
+
+**Gate:** on a 1280×720 validation viewport, the permanent bottom management UI plus route tabs should occupy roughly the lower quarter to third of the screen rather than dominating the scene, while all primary actions remain comfortably readable.
 
 ---
 

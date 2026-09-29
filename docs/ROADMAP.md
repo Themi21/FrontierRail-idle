@@ -155,7 +155,7 @@ This slice still uses in-house procedural art and costs 0 DKK. It is the final z
 
 ## FRI-2.4 — Game UI & Train Presentation
 
-**Status:** implementation in progress.
+**Status:** implemented in stacked PR work; readability correction continues in FRI-2.4b.
 
 Goal: make the two things the player interacts with most — the management HUD and the trains — feel like product features rather than debug/prototype presentation.
 
@@ -176,6 +176,29 @@ Deliverables:
 This slice does not add another region or more economic systems. It raises the quality of the permanent interaction surface before further environment polish.
 
 **Gate:** the HUD feels like an actual idle/tycoon interface, buttons work through the configured Input System, the world is materially less obstructed, and train upgrades have an obvious visual consequence.
+
+---
+
+## FRI-2.4b — UI Readability & Visual Hierarchy
+
+**Status:** implementation in progress.
+
+Goal: correct the first uGUI pass after in-engine review showed that the structure improved while legibility and upgrade prominence regressed.
+
+Deliverables:
+
+- tune Canvas scaling for the actual validation viewport instead of a 1920×1080 reference
+- materially increase important text sizes and contrast
+- make the selected-route management sheet easier to scan in 1–2 seconds
+- make producer and train upgrades dominant, readable calls to action
+- show the actual value gain before purchase, not only the price
+- distinguish train and producer upgrades visually
+- keep disabled buttons readable while still obviously unavailable
+- keep the objective card compact but legible
+- preserve route unlocks, delivery progress, milestones and bottleneck guidance
+- do not expand gameplay scope or add more map decoration in this correction
+
+**Gate:** at normal Game-view size, the player can immediately identify the selected route, producer output, train capacity, next useful action, upgrade effect and cost without leaning in or relying on developer knowledge.
 
 ---
 

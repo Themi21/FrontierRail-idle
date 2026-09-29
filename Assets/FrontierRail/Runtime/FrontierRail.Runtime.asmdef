@@ -2,7 +2,9 @@
   "name": "FrontierRail.Runtime",
   "rootNamespace": "FrontierRail.Runtime",
   "references": [
-    "FrontierRail.Domain"
+    "FrontierRail.Domain",
+    "Unity.ugui",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

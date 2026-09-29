@@ -39,3 +39,31 @@ The FRI-1 train capacity deliberately stays above early producer throughput so m
 Track production rate, train capacity, trip duration, payout, upgrade cost, time to next upgrade, milestone rewards and offline earnings.
 
 Keep the model small and expand it only when gameplay requires it. The headless simulator should be used to reproduce progression paths faster than real time; spreadsheet-style tables remain useful for human review.
+
+
+## FRI-2 Frontier Valley baseline
+
+FRI-2 expands the single loop into three sequential routes. All gameplay math consumes `FrontierValleyConfig`; presentation code does not own balance constants.
+
+| Route | Starts unlocked | Unlock | Production | Trip | Capacity | Payout | First upgrade |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Timber Line | yes | 0 | 2.5 logs/sec | 4 sec | 140 | 2 coins/log | 40 |
+| Mountain Ore | no | 350 | 1.4 ore/sec | 6 sec | 150 | 5 coins/ore | 120 |
+| Prairie Freight | no | 1,400 | 4 grain/sec | 5 sec | 220 | 3 coins/grain | 300 |
+
+Producer upgrades use route-specific cost and production growth. All three routes have automatic production milestones at levels 5 and 10; each milestone multiplies that route's production by ×2.
+
+Unlock order is deliberately explicit:
+
+> Timber Line → Mountain Ore → Prairie Freight
+
+The headless simulator now supports two deterministic progression paths:
+
+- **Casual:** unlocks routes when affordable and keeps a reserve toward the next route before buying more building upgrades.
+- **Optimization-heavy:** compares affordable production gain per coin across upgrades and route unlocks.
+
+These strategies are not player AI and are not intended to be perfectly optimal. They are repeatable balance probes used to catch obvious progression stalls and compare tuning changes.
+
+### Numeric safety
+
+FRI-2 introduces `GameNumber` as the economy-value boundary. It currently stores a validated non-negative `double`. Gameplay code should depend on that boundary rather than assuming a final large-number implementation. We only replace the backing representation when measured progression requires it.

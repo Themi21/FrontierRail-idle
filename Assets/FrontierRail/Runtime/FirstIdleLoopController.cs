@@ -38,7 +38,7 @@ namespace FrontierRail.Runtime
             EnsureStyles();
 
             var width = Mathf.Min(440f, Screen.width - 32f);
-            var area = new Rect(16f, 16f, width, 285f);
+            var area = new Rect(16f, 16f, width, 260f);
 
             GUI.Box(area, GUIContent.none);
 
@@ -53,8 +53,11 @@ namespace FrontierRail.Runtime
             GUILayout.Label(
                 $"Next delivery: {_simulation.State.SecondsUntilDelivery:0.0}s  •  Last: {_simulation.State.LastDeliveryCargo:0.0} ore",
                 _labelStyle);
+            GUILayout.Label(
+                $"Train capacity: {_simulation.TrainCapacity:0} ore / delivery",
+                _labelStyle);
 
-            GUILayout.Space(12f);
+            GUILayout.Space(10f);
 
             var cost = _simulation.ProducerUpgradeCost;
             var canAfford = _simulation.State.Coins + 0.0001d >= cost;
@@ -67,10 +70,11 @@ namespace FrontierRail.Runtime
 
             GUI.enabled = true;
 
-            GUILayout.Space(8f);
-            GUILayout.Label(
-                "Goal: watch ore move automatically, earn coins, then buy an upgrade that increases production.",
-                _labelStyle);
+            if (_simulation.State.StoredCargo > _simulation.TrainCapacity)
+            {
+                GUILayout.Space(6f);
+                GUILayout.Label("Bottleneck: cargo is waiting because the train is full.", _labelStyle);
+            }
 
             GUILayout.EndArea();
         }

@@ -153,6 +153,32 @@ This slice still uses in-house procedural art and costs 0 DKK. It is the final z
 
 ---
 
+## FRI-2.4 — Game UI & Train Presentation
+
+**Status:** implementation in progress.
+
+Goal: make the two things the player interacts with most — the management HUD and the trains — feel like product features rather than debug/prototype presentation.
+
+Deliverables:
+
+- replace runtime IMGUI with a real Unity Canvas/uGUI HUD
+- keep most of the miniature world visible during normal play
+- compact top bar for region, line count, delivery income and coins
+- compact objective card rather than a large opaque overlay
+- centered bottom route selector and selected-route management sheet
+- clear producer vs train upgrade actions with disabled/affordable states
+- clear route unlock action and contextual objective guidance
+- preserve bottleneck and milestone feedback
+- make train upgrades visible in the world by increasing freight-car count rather than stretching the whole train
+- add a small locomotive smoke treatment and keep train silhouettes dominant over props
+- preserve all deterministic FRI-2 gameplay and economy behavior
+
+This slice does not add another region or more economic systems. It raises the quality of the permanent interaction surface before further environment polish.
+
+**Gate:** the HUD feels like an actual idle/tycoon interface, buttons work through the configured Input System, the world is materially less obstructed, and train upgrades have an obvious visual consequence.
+
+---
+
 ## FRI-2V — Zero-Cost Web Validation
 
 Goal: test the real gameplay loop with external players before spending money on polish.

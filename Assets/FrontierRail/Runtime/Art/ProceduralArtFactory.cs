@@ -1,9 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FrontierRail.Runtime.Art
 {
     internal static class ProceduralArtFactory
     {
+        private static readonly Dictionary<int, Material> MaterialsByColor =
+            new Dictionary<int, Material>();
+
         public static GameObject Root(string name, Vector3 position, Transform parent = null)
         {
             var root = new GameObject(name);
@@ -533,7 +537,7 @@ namespace FrontierRail.Runtime.Art
             var renderer = primitive.GetComponent<Renderer>();
             if (renderer != null)
             {
-                renderer.material.color = color;
+                renderer.sharedMaterial = GetSharedMaterial(color);
             }
 
             var collider = primitive.GetComponent<Collider>();
@@ -541,6 +545,35 @@ namespace FrontierRail.Runtime.Art
             {
                 Object.Destroy(collider);
             }
+        }
+
+        private static Material GetSharedMaterial(Color color)
+        {
+            var color32 = (Color32)color;
+            var key =
+                (color32.r << 24) |
+                (color32.g << 16) |
+                (color32.b << 8) |
+                color32.a;
+
+            if (MaterialsByColor.TryGetValue(key, out var material))
+            {
+                return material;
+            }
+
+            var shader =
+                Shader.Find("Universal Render Pipeline/Lit") ??
+                Shader.Find("Standard");
+
+            material = new Material(shader)
+            {
+                name = "FR Procedural " + ColorUtility.ToHtmlStringRGBA(color),
+                color = color,
+                enableInstancing = true
+            };
+
+            MaterialsByColor.Add(key, material);
+            return material;
         }
     }
 }

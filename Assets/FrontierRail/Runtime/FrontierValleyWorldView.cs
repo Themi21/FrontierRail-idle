@@ -482,7 +482,9 @@ namespace FrontierRail.Runtime
             BuildGrandStation(town.transform);
             BuildTownCore(town.transform);
             BuildTownRoadsAndLamps(town.transform);
-            BuildWaterTower(town.transform);
+            BuildWaterTower(
+                new Vector3(0.88f, 0.08f, 1.92f),
+                town.transform);
 
             _oreTownGrowth = ProceduralArtFactory.Root(
                 "Ore Unlock Town Growth",
@@ -639,10 +641,10 @@ namespace FrontierRail.Runtime
             }
         }
 
-        private static void BuildWaterTower(Transform parent)
+        private static void BuildWaterTower(
+            Vector3 position,
+            Transform parent)
         {
-            var position = new Vector3(0.88f, 0.08f, 1.92f);
-
             ProceduralArtFactory.Cylinder(
                 "Water Tank",
                 position + new Vector3(0f, 1.12f, 0f),
@@ -1017,7 +1019,9 @@ namespace FrontierRail.Runtime
             }
             else
             {
-                BuildWaterTower(root.transform);
+                BuildWaterTower(
+                    position + new Vector3(-1.12f, 0f, 0.82f),
+                    root.transform);
             }
 
             return root;

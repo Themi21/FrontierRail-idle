@@ -57,6 +57,20 @@ namespace FrontierRail.Tests.EditMode
         }
 
         [Test]
+        public void DefaultConfig_KeepsEarlyProducerLevelsBelowTrainCapacity()
+        {
+            var config = FirstIdleLoopConfig.CreateDefault();
+            var levelNineProductionPerSecond =
+                config.BaseProductionPerSecond *
+                System.Math.Pow(config.ProducerProductionMultiplierPerLevel, 8);
+
+            var cargoProducedPerDelivery =
+                levelNineProductionPerSecond * config.DeliveryIntervalSeconds;
+
+            Assert.That(config.TrainCapacity, Is.GreaterThanOrEqualTo(cargoProducedPerDelivery));
+        }
+
+        [Test]
         public void Delivery_LeavesOverflowCargoWaitingWhenTrainCapacityIsReached()
         {
             var config = new FirstIdleLoopConfig(

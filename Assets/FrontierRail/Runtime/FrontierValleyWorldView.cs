@@ -176,6 +176,92 @@ namespace FrontierRail.Runtime
             return visual.Waypoints[visual.Waypoints.Length - 1];
         }
 
+        private void BuildRoute(
+            RouteId routeId,
+            Vector3[] waypoints,
+            Color trainColor)
+        {
+            var root = new GameObject(routeId + " Railway");
+            CreateTrack(root.transform, waypoints);
+
+            var producer = CreateProducerSite(
+                routeId,
+                waypoints[0],
+                root.transform);
+
+            CreateDestinationSite(
+                routeId,
+                waypoints[waypoints.Length - 1],
+                root.transform);
+
+            var train = CreateTrain(
+                routeId,
+                waypoints[0],
+                trainColor,
+                root.transform);
+
+            var milestoneOne = CreateMilestoneOne(
+                routeId,
+                waypoints[0],
+                root.transform);
+            milestoneOne.SetActive(false);
+
+            var milestoneTwo = CreateMilestoneTwo(
+                routeId,
+                waypoints[0],
+                root.transform);
+            milestoneTwo.SetActive(false);
+
+            var cumulative = new float[waypoints.Length];
+            var total = 0f;
+
+            for (var i = 1; i < waypoints.Length; i++)
+            {
+                total += Vector3.Distance(
+                    waypoints[i - 1],
+                    waypoints[i]);
+                cumulative[i] = total;
+            }
+
+            _routes.Add(
+                routeId,
+                new RouteVisual
+                {
+                    Root = root,
+                    Train = train.transform,
+                    Producer = producer.transform,
+                    MilestoneOne = milestoneOne,
+                    MilestoneTwo = milestoneTwo,
+                    Waypoints = waypoints,
+                    CumulativeDistances = cumulative,
+                    TotalDistance = total
+                });
+        }
+
+        private static void CreateTrack(
+            Transform parent,
+            Vector3[] waypoints)
+        {
+            for (var i = 1; i < waypoints.Length; i++)
+            {
+                ProceduralArtFactory.TrackSegment(
+                    waypoints[i - 1],
+                    waypoints[i],
+                    parent);
+            }
+
+            if (waypoints.Length >= 2)
+            {
+                ProceduralArtFactory.TelegraphLine(
+                    waypoints[0] +
+                        new Vector3(0.58f, 0f, 0.24f),
+                    waypoints[waypoints.Length - 1] +
+                        new Vector3(0.58f, 0f, 0.24f),
+                    7,
+                    parent);
+            }
+        }
+
         private void BuildDiorama()
         {
             StylizedMeshFactory.DioramaBase(

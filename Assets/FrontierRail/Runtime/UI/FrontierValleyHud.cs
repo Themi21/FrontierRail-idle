@@ -547,13 +547,11 @@ namespace FrontierRail.Runtime
             var trainCost = _simulation.GetTrainUpgradeCost(route.Id);
 
             _producerStatText.text =
-                "PRODUCER LV " + state.ProducerLevel + "
-" +
+                "PRODUCER LV " + state.ProducerLevel + "\n" +
                 production.ToString("0.0") + " " + route.CargoName + "/sec";
 
             _trainStatText.text =
-                "TRAIN LV " + state.TrainLevel + "
-" +
+                "TRAIN LV " + state.TrainLevel + "\n" +
                 FormatNumber(trainCapacity) + " capacity";
 
             _cargoText.text =

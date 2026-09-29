@@ -82,9 +82,17 @@ namespace FrontierRail.Runtime
                     continue;
                 }
 
-                var progress = (float)simulation.GetDeliveryProgress01(routeConfig.Id);
-                var position = EvaluatePath(visual, progress);
-                var lookAhead = EvaluatePath(visual, Mathf.Min(1f, progress + 0.012f));
+                var cycleProgress = (float)simulation.GetDeliveryProgress01(routeConfig.Id);
+                var outbound = cycleProgress <= 0.5f;
+                var routeProgress = outbound
+                    ? cycleProgress * 2f
+                    : (1f - cycleProgress) * 2f;
+
+                var position = EvaluatePath(visual, routeProgress);
+                var lookProgress = outbound
+                    ? Mathf.Min(1f, routeProgress + 0.012f)
+                    : Mathf.Max(0f, routeProgress - 0.012f);
+                var lookAhead = EvaluatePath(visual, lookProgress);
                 var direction = lookAhead - position;
 
                 visual.Train.position = position;

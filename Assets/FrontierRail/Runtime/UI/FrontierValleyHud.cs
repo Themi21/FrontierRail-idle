@@ -10,17 +10,17 @@ namespace FrontierRail.Runtime
 {
     internal sealed class FrontierValleyHud : MonoBehaviour
     {
-        private static readonly Color Ink = new Color(0.055f, 0.075f, 0.07f, 0.94f);
-        private static readonly Color Panel = new Color(0.075f, 0.105f, 0.09f, 0.92f);
-        private static readonly Color PanelSoft = new Color(0.10f, 0.14f, 0.12f, 0.90f);
-        private static readonly Color Cream = new Color(0.96f, 0.91f, 0.78f, 1f);
-        private static readonly Color Muted = new Color(0.68f, 0.74f, 0.69f, 1f);
-        private static readonly Color Green = new Color(0.27f, 0.40f, 0.28f, 1f);
-        private static readonly Color GreenHover = new Color(0.34f, 0.49f, 0.35f, 1f);
-        private static readonly Color Gold = new Color(0.72f, 0.50f, 0.22f, 1f);
-        private static readonly Color GoldHover = new Color(0.82f, 0.60f, 0.29f, 1f);
-        private static readonly Color Disabled = new Color(0.20f, 0.23f, 0.21f, 0.86f);
-        private static readonly Color ProgressBack = new Color(0.025f, 0.04f, 0.035f, 0.92f);
+        private static readonly Color Ink = new Color(0.035f, 0.050f, 0.045f, 0.98f);
+        private static readonly Color Panel = new Color(0.050f, 0.075f, 0.065f, 0.97f);
+        private static readonly Color PanelSoft = new Color(0.085f, 0.115f, 0.10f, 0.96f);
+        private static readonly Color Cream = new Color(1.00f, 0.96f, 0.84f, 1f);
+        private static readonly Color Muted = new Color(0.80f, 0.84f, 0.80f, 1f);
+        private static readonly Color Green = new Color(0.25f, 0.43f, 0.28f, 1f);
+        private static readonly Color GreenHover = new Color(0.33f, 0.54f, 0.36f, 1f);
+        private static readonly Color Gold = new Color(0.78f, 0.53f, 0.20f, 1f);
+        private static readonly Color GoldHover = new Color(0.90f, 0.65f, 0.27f, 1f);
+        private static readonly Color Disabled = new Color(0.18f, 0.21f, 0.19f, 0.94f);
+        private static readonly Color ProgressBack = new Color(0.012f, 0.022f, 0.018f, 0.98f);
 
         private FrontierValleySimulation _simulation;
         private RouteId _selectedRoute = RouteId.Timber;
@@ -98,9 +98,9 @@ namespace FrontierRail.Runtime
 
             var scaler = canvasRoot.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.referenceResolution = new Vector2(1280f, 720f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.matchWidthOrHeight = 0.35f;
 
             canvasRoot.AddComponent<GraphicRaycaster>();
 
@@ -198,14 +198,14 @@ namespace FrontierRail.Runtime
                 anchorMin: new Vector2(0f, 1f),
                 anchorMax: new Vector2(0f, 1f),
                 pivot: new Vector2(0f, 1f),
-                offsetMin: new Vector2(20f, -258f),
-                offsetMax: new Vector2(430f, -116f));
+                offsetMin: new Vector2(20f, -260f),
+                offsetMax: new Vector2(390f, -112f));
 
             CreateText(
                 "Objective Eyebrow",
                 card.transform,
                 "NEXT GOAL",
-                15,
+                17,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
@@ -218,8 +218,8 @@ namespace FrontierRail.Runtime
                 "Objective",
                 card.transform,
                 string.Empty,
-                20,
-                FontStyle.Normal,
+                22,
+                FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Cream,
                 anchorMin: new Vector2(0f, 0f),
@@ -237,14 +237,14 @@ namespace FrontierRail.Runtime
                 anchorMin: new Vector2(0.5f, 0f),
                 anchorMax: new Vector2(0.5f, 0f),
                 pivot: new Vector2(0.5f, 0f),
-                offsetMin: new Vector2(-520f, 92f),
-                offsetMax: new Vector2(520f, 310f));
+                offsetMin: new Vector2(-540f, 102f),
+                offsetMax: new Vector2(540f, 336f));
 
             _routeTitleText = CreateText(
                 "Route Title",
                 sheet.transform,
                 string.Empty,
-                16,
+                18,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Gold,
@@ -257,7 +257,7 @@ namespace FrontierRail.Runtime
                 "Route Subtitle",
                 sheet.transform,
                 string.Empty,
-                25,
+                27,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
                 Cream,
@@ -270,7 +270,7 @@ namespace FrontierRail.Runtime
                 "Producer Stat",
                 sheet.transform,
                 string.Empty,
-                17,
+                19,
                 FontStyle.Bold,
                 TextAnchor.UpperLeft,
                 Cream,
@@ -301,7 +301,7 @@ namespace FrontierRail.Runtime
                 TextAnchor.UpperLeft,
                 Muted,
                 anchorMin: new Vector2(0.39f, 0.50f),
-                anchorMax: new Vector2(0.61f, 0.75f),
+                anchorMax: new Vector2(0.59f, 0.75f),
                 offsetMin: new Vector2(12f, 0f),
                 offsetMax: Vector2.zero);
 
@@ -314,7 +314,7 @@ namespace FrontierRail.Runtime
                 TextAnchor.UpperLeft,
                 Muted,
                 anchorMin: new Vector2(0.39f, 0.20f),
-                anchorMax: new Vector2(0.61f, 0.48f),
+                anchorMax: new Vector2(0.59f, 0.48f),
                 offsetMin: new Vector2(12f, 0f),
                 offsetMax: Vector2.zero);
 
@@ -327,7 +327,7 @@ namespace FrontierRail.Runtime
                 TextAnchor.UpperLeft,
                 Gold,
                 anchorMin: new Vector2(0.39f, 0.02f),
-                anchorMax: new Vector2(0.61f, 0.24f),
+                anchorMax: new Vector2(0.59f, 0.24f),
                 offsetMin: new Vector2(12f, 0f),
                 offsetMax: Vector2.zero);
 
@@ -336,7 +336,7 @@ namespace FrontierRail.Runtime
                 sheet.transform,
                 ProgressBack,
                 anchorMin: new Vector2(0.39f, 0f),
-                anchorMax: new Vector2(0.61f, 0f),
+                anchorMax: new Vector2(0.59f, 0f),
                 pivot: new Vector2(0f, 0f),
                 offsetMin: new Vector2(12f, 22f),
                 offsetMax: new Vector2(-10f, 32f));
@@ -352,13 +352,26 @@ namespace FrontierRail.Runtime
                 offsetMax: Vector2.zero);
             _progressFill = fillObject.GetComponent<RectTransform>();
 
+            CreateText(
+                "Upgrade Section Label",
+                sheet.transform,
+                "UPGRADES",
+                16,
+                FontStyle.Bold,
+                TextAnchor.UpperLeft,
+                Gold,
+                anchorMin: new Vector2(0.60f, 0.86f),
+                anchorMax: new Vector2(1f, 1f),
+                offsetMin: new Vector2(12f, 2f),
+                offsetMax: new Vector2(-18f, -8f));
+
             _upgradeActions = new GameObject(
                 "Upgrade Actions",
                 typeof(RectTransform));
             _upgradeActions.transform.SetParent(sheet.transform, false);
             StretchRect(
                 _upgradeActions.GetComponent<RectTransform>(),
-                new Vector2(0.62f, 0.08f),
+                new Vector2(0.60f, 0.08f),
                 new Vector2(1f, 0.92f),
                 new Vector2(12f, 0f),
                 new Vector2(-18f, 0f));
@@ -420,8 +433,8 @@ namespace FrontierRail.Runtime
                 anchorMin: new Vector2(0.5f, 0f),
                 anchorMax: new Vector2(0.5f, 0f),
                 pivot: new Vector2(0.5f, 0f),
-                offsetMin: new Vector2(-520f, 18f),
-                offsetMax: new Vector2(520f, 80f));
+                offsetMin: new Vector2(-540f, 18f),
+                offsetMax: new Vector2(540f, 90f));
 
             _routeButtons = new Button[3];
             _routeButtonTexts = new Text[3];
@@ -537,7 +550,9 @@ namespace FrontierRail.Runtime
 
                 _unlockButton.interactable = _simulation.CanUnlock(route.Id);
                 ApplyButtonVisual(_unlockButton, _unlockButton.interactable, isGold: true);
-                _unlockButtonText.text = "OPEN " + route.DisplayName.ToUpperInvariant();
+                _unlockButtonText.text =
+                    "OPEN " + route.DisplayName.ToUpperInvariant() + "\n" +
+                    FormatNumber(route.UnlockCost.Value) + " coins";
                 return;
             }
 
@@ -582,10 +597,22 @@ namespace FrontierRail.Runtime
             ApplyButtonVisual(_producerButton, _producerButton.interactable, isGold: false);
             ApplyButtonVisual(_trainButton, _trainButton.interactable, isGold: false);
 
+            var nextProduction =
+                route.GetProductionPerSecond(state.ProducerLevel + 1);
+            var nextTrainCapacity =
+                route.GetTrainCapacity(state.TrainLevel + 1);
+
             _producerButtonText.text =
-                "PRODUCER +1    " + FormatNumber(producerCost.Value);
+                "UPGRADE PRODUCER\n" +
+                production.ToString("0.0") + " → " +
+                nextProduction.ToString("0.0") + " /sec   •   " +
+                FormatNumber(producerCost.Value) + " coins";
+
             _trainButtonText.text =
-                "TRAIN +1    " + FormatNumber(trainCost.Value);
+                "UPGRADE TRAIN\n" +
+                FormatNumber(trainCapacity) + " → " +
+                FormatNumber(nextTrainCapacity) + " capacity   •   " +
+                FormatNumber(trainCost.Value) + " coins";
         }
 
         private void UpdateRouteTabs()
@@ -824,7 +851,7 @@ namespace FrontierRail.Runtime
                 "Label",
                 root.transform,
                 string.Empty,
-                17,
+                18,
                 FontStyle.Bold,
                 TextAnchor.MiddleCenter,
                 Cream,

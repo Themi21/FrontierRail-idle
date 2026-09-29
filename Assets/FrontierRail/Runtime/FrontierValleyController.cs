@@ -95,7 +95,7 @@ namespace FrontierRail.Runtime
                     _bodyStyle);
                 y += 42f;
 
-                var oldEnabled = GUI.enabled;
+                var previousUnlockGuiEnabled = GUI.enabled;
                 GUI.enabled = _simulation.CanUnlock(route.Id);
 
                 if (GUI.Button(
@@ -106,7 +106,7 @@ namespace FrontierRail.Runtime
                     _simulation.TryUnlock(route.Id);
                 }
 
-                GUI.enabled = oldEnabled;
+                GUI.enabled = previousUnlockGuiEnabled;
                 return;
             }
 

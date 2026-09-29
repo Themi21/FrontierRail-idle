@@ -129,6 +129,30 @@ No paid art pack is required for this slice. If the in-house procedural result s
 
 ---
 
+## FRI-2.3 — Visual Production Pass
+
+**Status:** implementation in progress.
+
+Goal: move Frontier Valley from a well-dressed procedural prototype to a deliberate low-poly miniature game presentation that is meaningfully closer to the concept-art promise.
+
+Deliverables:
+
+- recompose the region around a clear right-side Frontier Junction focal point with distinct producer districts on the left
+- reduce visual clutter and make route silhouettes readable at a glance
+- introduce custom low-poly meshes for terrain, pitched roofs and faceted tree crowns instead of relying only on Unity primitives
+- establish a faceted diorama surface and layered mountain ridge
+- improve river banks, bridges, fields, roads and trackside hierarchy
+- keep steam locomotives and freight cars visually dominant over props
+- reduce HUD obstruction so more of the miniature world remains visible during normal play
+- keep contextual objective, route selection, upgrades and bottleneck feedback readable on a ~16:9 desktop validation viewport
+- preserve all FRI-2 deterministic gameplay and balance behavior
+
+This slice still uses in-house procedural art and costs 0 DKK. It is the final zero-cost visual production attempt before deciding whether selected third-party train/environment assets would materially improve quality enough to justify spend.
+
+**Gate:** a full-game screenshot should have a clear focal point, readable districts, recognisable trains, less prototype-shaped geometry, and substantially less UI obstruction. If the result still falls materially short of the locked visual promise, do not keep stacking procedural detail indefinitely; evaluate a small targeted asset purchase instead.
+
+---
+
 ## FRI-2V — Zero-Cost Web Validation
 
 Goal: test the real gameplay loop with external players before spending money on polish.

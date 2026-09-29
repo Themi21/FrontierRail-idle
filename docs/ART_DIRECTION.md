@@ -64,3 +64,19 @@ After the FRI-2.2 screenshot/playtest gate, paid assets are justified only if th
 - mobile readability
 
 A purchased asset must fit the locked stylised miniature direction rather than forcing the game to change style around the asset.
+
+
+## Screenshot quality bar
+
+Before external validation, a normal gameplay screenshot should satisfy all of these:
+
+- Frontier Junction is the obvious visual anchor without reading UI text.
+- Timber, mining and agricultural districts can be distinguished by silhouette and environment, not just by colour.
+- Trains read immediately as stylised steam freight trains.
+- Tracks form a believable network leading into the town rather than three parallel demo lanes.
+- Buildings use deliberate pitched/industrial silhouettes rather than mostly stacked cubes.
+- The HUD leaves most of the diorama visible and does not hide the main town.
+- Terrain, trees and mountains have a faceted miniature style rather than default Unity primitive shapes.
+- The image contains enough atmosphere and composition that it can be fairly compared with the concept art.
+
+Failing this gate does not mean adding more random props. It means identifying the largest remaining visual gap and deciding whether code/procedural art is still the cheapest solution or whether a targeted asset purchase is now justified.

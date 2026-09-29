@@ -140,7 +140,7 @@ namespace FrontierRail.Runtime
             camera.fieldOfView = 45f;
             camera.clearFlags = CameraClearFlags.Skybox;
 
-            if (Object.FindFirstObjectByType<Light>() == null)
+            if (Object.FindAnyObjectByType<Light>() == null)
             {
                 var lightObject = new GameObject("Directional Light");
                 var light = lightObject.AddComponent<Light>();

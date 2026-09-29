@@ -1177,7 +1177,7 @@ namespace FrontierRail.Runtime
 
             ProceduralArtFactory.Block(
                 "Bridge Wall Left",
-                position + new Vector3(-0.48f, 0.22f, 0f),
+                position + rotation * new Vector3(-0.48f, 0.22f, 0f),
                 new Vector3(0.12f, 0.32f, 1.48f),
                 FrontierValleyArtPalette.StoneDark,
                 bridge.transform,
@@ -1185,7 +1185,7 @@ namespace FrontierRail.Runtime
 
             ProceduralArtFactory.Block(
                 "Bridge Wall Right",
-                position + new Vector3(0.48f, 0.22f, 0f),
+                position + rotation * new Vector3(0.48f, 0.22f, 0f),
                 new Vector3(0.12f, 0.32f, 1.48f),
                 FrontierValleyArtPalette.StoneDark,
                 bridge.transform,

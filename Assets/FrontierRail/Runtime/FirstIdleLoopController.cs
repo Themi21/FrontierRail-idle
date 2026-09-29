@@ -38,7 +38,7 @@ namespace FrontierRail.Runtime
             EnsureStyles();
 
             var width = Mathf.Min(440f, Screen.width - 32f);
-            var area = new Rect(16f, 16f, width, 260f);
+            var area = new Rect(16f, 16f, width, 300f);
 
             GUI.Box(area, GUIContent.none);
 

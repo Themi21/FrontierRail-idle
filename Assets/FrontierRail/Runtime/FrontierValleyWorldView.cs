@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using FrontierRail.Domain;
+using FrontierRail.Runtime.Art;
 using UnityEngine;
 
 namespace FrontierRail.Runtime
@@ -22,48 +23,53 @@ namespace FrontierRail.Runtime
         private readonly Dictionary<RouteId, RouteVisual> _routes =
             new Dictionary<RouteId, RouteVisual>();
 
+        private GameObject _oreTownGrowth;
+        private GameObject _grainTownGrowth;
+
         public void Build()
         {
-            CreateEnvironment();
+            CreateTerrainAndRiver();
+            CreateMainTown();
+            CreateLandscapeDetails();
 
             CreateRoute(
                 RouteId.Timber,
                 new[]
                 {
-                    new Vector3(-5.15f, 0.46f, -2.45f),
-                    new Vector3(-3.35f, 0.46f, -1.95f),
-                    new Vector3(-1.30f, 0.46f, -2.28f),
-                    new Vector3(0.90f, 0.46f, -1.88f),
-                    new Vector3(3.00f, 0.46f, -2.12f),
-                    new Vector3(5.00f, 0.46f, -1.62f)
+                    new Vector3(-5.45f, 0.48f, -2.55f),
+                    new Vector3(-4.05f, 0.48f, -2.02f),
+                    new Vector3(-2.35f, 0.48f, -1.68f),
+                    new Vector3(-0.55f, 0.48f, -1.86f),
+                    new Vector3(0.70f, 0.48f, -2.10f),
+                    new Vector3(1.55f, 0.48f, -1.98f)
                 },
-                new Color(0.20f, 0.38f, 0.20f));
+                FrontierValleyArtPalette.TimberTrain);
 
             CreateRoute(
                 RouteId.Ore,
                 new[]
                 {
-                    new Vector3(-5.00f, 0.48f, 0.28f),
-                    new Vector3(-3.45f, 0.48f, 0.70f),
-                    new Vector3(-1.55f, 0.48f, 0.28f),
-                    new Vector3(0.15f, 0.48f, 0.62f),
-                    new Vector3(2.45f, 0.48f, 0.20f),
-                    new Vector3(5.00f, 0.48f, 0.68f)
+                    new Vector3(-5.35f, 0.50f, 2.40f),
+                    new Vector3(-4.20f, 0.50f, 1.72f),
+                    new Vector3(-2.60f, 0.50f, 1.25f),
+                    new Vector3(-1.10f, 0.50f, 0.62f),
+                    new Vector3(0.55f, 0.50f, 0.20f),
+                    new Vector3(1.80f, 0.50f, 0.08f)
                 },
-                new Color(0.16f, 0.30f, 0.50f));
+                FrontierValleyArtPalette.OreTrain);
 
             CreateRoute(
                 RouteId.Grain,
                 new[]
                 {
-                    new Vector3(-4.90f, 0.48f, 2.55f),
-                    new Vector3(-3.05f, 0.48f, 2.05f),
-                    new Vector3(-1.00f, 0.48f, 2.48f),
-                    new Vector3(1.15f, 0.48f, 2.00f),
-                    new Vector3(3.15f, 0.48f, 2.34f),
-                    new Vector3(5.00f, 0.48f, 1.92f)
+                    new Vector3(-4.65f, 0.50f, -0.10f),
+                    new Vector3(-3.30f, 0.50f, 0.10f),
+                    new Vector3(-1.95f, 0.50f, 0.55f),
+                    new Vector3(-0.65f, 0.50f, 1.12f),
+                    new Vector3(0.55f, 0.50f, 1.52f),
+                    new Vector3(1.62f, 0.50f, 1.72f)
                 },
-                new Color(0.58f, 0.18f, 0.12f));
+                FrontierValleyArtPalette.GrainTrain);
 
             ConfigureCamera();
         }
@@ -99,90 +105,95 @@ namespace FrontierRail.Runtime
 
                 if (direction.sqrMagnitude > 0.0001f)
                 {
-                    visual.Train.rotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+                    visual.Train.rotation = Quaternion.LookRotation(
+                        direction.normalized,
+                        Vector3.up);
                 }
 
-                var producerScale = 1f + Mathf.Min(state.ProducerLevel - 1, 12) * 0.028f;
+                var producerScale =
+                    1f + Mathf.Min(state.ProducerLevel - 1, 12) * 0.022f;
                 visual.Producer.localScale =
                     new Vector3(producerScale, producerScale, producerScale);
 
-                var trainLengthScale = 1f + Mathf.Min(state.TrainLevel - 1, 8) * 0.10f;
-                visual.Train.localScale = new Vector3(1f, 1f, trainLengthScale);
+                var trainLengthScale =
+                    1f + Mathf.Min(state.TrainLevel - 1, 8) * 0.075f;
+                visual.Train.localScale =
+                    new Vector3(1f, 1f, trainLengthScale);
 
                 visual.MilestoneOne.SetActive(state.ProducerLevel >= 5);
                 visual.MilestoneTwo.SetActive(state.ProducerLevel >= 10);
             }
-        }
 
-        private void CreateEnvironment()
-        {
-            CreateBlock(
-                "Valley Ground",
-                new Vector3(0f, -0.32f, 0f),
-                new Vector3(14.5f, 0.5f, 8.6f),
-                new Color(0.43f, 0.61f, 0.32f));
-
-            CreateHill(
-                new Vector3(-5.7f, 0.15f, 0.6f),
-                new Vector3(2.6f, 1.25f, 2.3f),
-                new Color(0.31f, 0.49f, 0.28f));
-
-            CreateHill(
-                new Vector3(5.65f, 0.10f, 0.9f),
-                new Vector3(2.9f, 1.15f, 2.5f),
-                new Color(0.34f, 0.50f, 0.29f));
-
-            CreateHill(
-                new Vector3(-0.3f, 0.05f, 3.65f),
-                new Vector3(5.6f, 0.75f, 1.7f),
-                new Color(0.38f, 0.55f, 0.30f));
-
-            CreateRiverSegment(
-                new Vector3(-4.8f, -0.03f, 1.10f),
-                new Vector3(-1.2f, -0.03f, 0.82f),
-                0.72f);
-
-            CreateRiverSegment(
-                new Vector3(-1.2f, -0.03f, 0.82f),
-                new Vector3(2.0f, -0.03f, 1.05f),
-                0.70f);
-
-            CreateRiverSegment(
-                new Vector3(2.0f, -0.03f, 1.05f),
-                new Vector3(5.5f, -0.03f, 0.72f),
-                0.76f);
-
-            CreateBridge(
-                new Vector3(0.10f, 0.31f, 0.60f),
-                Quaternion.Euler(0f, 100f, 0f));
-
-            for (var i = 0; i < 6; i++)
+            if (_oreTownGrowth != null)
             {
-                CreateTree(new Vector3(-6.0f + i * 0.85f, 0.20f, -3.20f), 0.78f + i * 0.025f);
+                _oreTownGrowth.SetActive(
+                    simulation.State.GetRoute(RouteId.Ore).IsUnlocked);
             }
 
-            for (var i = 0; i < 5; i++)
+            if (_grainTownGrowth != null)
             {
-                CreateTree(new Vector3(2.4f + i * 0.75f, 0.20f, -3.0f + (i % 2) * 0.22f), 0.72f);
+                _grainTownGrowth.SetActive(
+                    simulation.State.GetRoute(RouteId.Grain).IsUnlocked);
             }
-
-            CreateRockCluster(new Vector3(-5.55f, 0.10f, 0.15f));
-            CreateRockCluster(new Vector3(-4.65f, 0.08f, 0.95f));
-            CreateRockCluster(new Vector3(4.65f, 0.08f, 3.0f));
-
-            CreateFieldRows(new Vector3(-3.9f, 0.03f, 3.05f));
-            CreateFieldRows(new Vector3(2.9f, 0.03f, 3.05f));
         }
 
-        private void CreateRoute(RouteId routeId, Vector3[] waypoints, Color trainColor)
+        private static Vector3 EvaluatePath(RouteVisual visual, float progress)
         {
-            var root = new GameObject(routeId + " Route");
+            if (visual.TotalDistance <= 0.0001f)
+            {
+                return visual.Waypoints[0];
+            }
+
+            var targetDistance =
+                Mathf.Clamp01(progress) * visual.TotalDistance;
+
+            for (var i = 1; i < visual.Waypoints.Length; i++)
+            {
+                if (targetDistance > visual.CumulativeDistances[i])
+                {
+                    continue;
+                }
+
+                var segmentStartDistance =
+                    visual.CumulativeDistances[i - 1];
+                var segmentLength =
+                    visual.CumulativeDistances[i] - segmentStartDistance;
+                var segmentProgress = segmentLength <= 0.0001f
+                    ? 0f
+                    : (targetDistance - segmentStartDistance) / segmentLength;
+
+                return Vector3.Lerp(
+                    visual.Waypoints[i - 1],
+                    visual.Waypoints[i],
+                    segmentProgress);
+            }
+
+            return visual.Waypoints[visual.Waypoints.Length - 1];
+        }
+
+        private void CreateRoute(
+            RouteId routeId,
+            Vector3[] waypoints,
+            Color trainColor)
+        {
+            var root = new GameObject(routeId + " Railway");
             CreateTrack(root.transform, waypoints);
 
-            var producer = CreateProducerSite(routeId, waypoints[0], root.transform);
-            CreateDestinationSite(routeId, waypoints[waypoints.Length - 1], root.transform);
+            var producer = CreateProducerSite(
+                routeId,
+                waypoints[0],
+                root.transform);
 
-            var train = CreateTrain(waypoints[0], trainColor, root.transform);
+            CreateDestinationSite(
+                routeId,
+                waypoints[waypoints.Length - 1],
+                root.transform);
+
+            var train = CreateTrain(
+                routeId,
+                waypoints[0],
+                trainColor,
+                root.transform);
 
             var milestoneOne = CreateMilestoneOne(
                 routeId,
@@ -201,7 +212,9 @@ namespace FrontierRail.Runtime
 
             for (var i = 1; i < waypoints.Length; i++)
             {
-                total += Vector3.Distance(waypoints[i - 1], waypoints[i]);
+                total += Vector3.Distance(
+                    waypoints[i - 1],
+                    waypoints[i]);
                 cumulative[i] = total;
             }
 
@@ -218,90 +231,263 @@ namespace FrontierRail.Runtime
             });
         }
 
-        private static Vector3 EvaluatePath(RouteVisual visual, float progress)
-        {
-            if (visual.TotalDistance <= 0.0001f)
-            {
-                return visual.Waypoints[0];
-            }
-
-            var targetDistance = Mathf.Clamp01(progress) * visual.TotalDistance;
-
-            for (var i = 1; i < visual.Waypoints.Length; i++)
-            {
-                if (targetDistance > visual.CumulativeDistances[i])
-                {
-                    continue;
-                }
-
-                var segmentStartDistance = visual.CumulativeDistances[i - 1];
-                var segmentLength =
-                    visual.CumulativeDistances[i] - segmentStartDistance;
-                var segmentProgress = segmentLength <= 0.0001f
-                    ? 0f
-                    : (targetDistance - segmentStartDistance) / segmentLength;
-
-                return Vector3.Lerp(
-                    visual.Waypoints[i - 1],
-                    visual.Waypoints[i],
-                    segmentProgress);
-            }
-
-            return visual.Waypoints[visual.Waypoints.Length - 1];
-        }
-
-        private static void CreateTrack(Transform parent, Vector3[] waypoints)
+        private static void CreateTrack(
+            Transform parent,
+            Vector3[] waypoints)
         {
             for (var i = 1; i < waypoints.Length; i++)
             {
-                var start = waypoints[i - 1];
-                var end = waypoints[i];
-                var direction = end - start;
-                var length = direction.magnitude;
-                var midpoint = (start + end) * 0.5f;
-                var rotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+                ProceduralArtFactory.TrackSegment(
+                    waypoints[i - 1],
+                    waypoints[i],
+                    parent);
+            }
 
-                var segment = new GameObject("Track Segment " + i);
-                segment.transform.SetParent(parent, true);
-                segment.transform.position = midpoint;
-                segment.transform.rotation = rotation;
+            if (waypoints.Length >= 2)
+            {
+                ProceduralArtFactory.TelegraphLine(
+                    waypoints[0] + new Vector3(0.55f, 0f, 0.25f),
+                    waypoints[waypoints.Length - 1] +
+                        new Vector3(0.55f, 0f, 0.25f),
+                    7,
+                    parent);
+            }
+        }
 
-                CreateLocalBlock(
-                    "Track Bed",
-                    segment.transform,
-                    new Vector3(0f, -0.28f, 0f),
-                    new Vector3(0.72f, 0.13f, length + 0.12f),
-                    new Color(0.28f, 0.23f, 0.18f));
+        private void CreateTerrainAndRiver()
+        {
+            ProceduralArtFactory.Block(
+                "Valley Plateau",
+                new Vector3(-0.55f, -0.33f, 0f),
+                new Vector3(13.9f, 0.55f, 8.8f),
+                FrontierValleyArtPalette.Grass);
 
-                CreateLocalBlock(
-                    "Rail Left",
-                    segment.transform,
-                    new Vector3(-0.20f, -0.17f, 0f),
-                    new Vector3(0.055f, 0.055f, length + 0.08f),
-                    new Color(0.24f, 0.25f, 0.25f));
+            ProceduralArtFactory.Sphere(
+                "Northern Ridge A",
+                new Vector3(-5.7f, 0.10f, 3.55f),
+                new Vector3(3.0f, 1.15f, 1.6f),
+                FrontierValleyArtPalette.GrassDark);
 
-                CreateLocalBlock(
-                    "Rail Right",
-                    segment.transform,
-                    new Vector3(0.20f, -0.17f, 0f),
-                    new Vector3(0.055f, 0.055f, length + 0.08f),
-                    new Color(0.24f, 0.25f, 0.25f));
+            ProceduralArtFactory.Sphere(
+                "Northern Ridge B",
+                new Vector3(-2.7f, 0.08f, 3.95f),
+                new Vector3(3.4f, 0.95f, 1.4f),
+                FrontierValleyArtPalette.GrassDark);
 
-                var sleeperCount = Mathf.Max(2, Mathf.FloorToInt(length / 0.55f));
+            ProceduralArtFactory.Sphere(
+                "Eastern Hill",
+                new Vector3(4.3f, 0.02f, 3.2f),
+                new Vector3(2.8f, 0.85f, 1.8f),
+                FrontierValleyArtPalette.GrassLight);
 
-                for (var sleeper = 0; sleeper <= sleeperCount; sleeper++)
+            ProceduralArtFactory.Sphere(
+                "Southwest Hill",
+                new Vector3(-5.6f, -0.02f, -3.4f),
+                new Vector3(2.4f, 0.72f, 1.5f),
+                FrontierValleyArtPalette.GrassDark);
+
+            CreateRiverSegment(
+                new Vector3(-6.5f, -0.02f, 1.00f),
+                new Vector3(-3.8f, -0.02f, 0.60f),
+                0.72f);
+
+            CreateRiverSegment(
+                new Vector3(-3.8f, -0.02f, 0.60f),
+                new Vector3(-1.4f, -0.02f, 0.08f),
+                0.78f);
+
+            CreateRiverSegment(
+                new Vector3(-1.4f, -0.02f, 0.08f),
+                new Vector3(1.1f, -0.02f, 0.38f),
+                0.72f);
+
+            CreateRiverSegment(
+                new Vector3(1.1f, -0.02f, 0.38f),
+                new Vector3(4.9f, -0.02f, -0.28f),
+                0.82f);
+
+            CreateStoneBridge(
+                new Vector3(-1.25f, 0.20f, 0.15f),
+                Quaternion.Euler(0f, 80f, 0f));
+
+            ProceduralArtFactory.RoadSegment(
+                new Vector3(-1.4f, 0.02f, 2.70f),
+                new Vector3(0.15f, 0.02f, 2.10f),
+                0.55f);
+
+            ProceduralArtFactory.RoadSegment(
+                new Vector3(0.15f, 0.02f, 2.10f),
+                new Vector3(2.15f, 0.02f, 1.82f),
+                0.55f);
+
+            ProceduralArtFactory.RoadSegment(
+                new Vector3(2.15f, 0.02f, 1.82f),
+                new Vector3(3.45f, 0.02f, 0.55f),
+                0.48f);
+        }
+
+        private void CreateMainTown()
+        {
+            var town = ProceduralArtFactory.Root(
+                "Frontier Junction",
+                new Vector3(2.10f, 0f, 1.78f));
+
+            ProceduralArtFactory.GableBuilding(
+                "Grand Station",
+                new Vector3(1.88f, 0.10f, 1.95f),
+                new Vector3(1.55f, 0.88f, 0.92f),
+                FrontierValleyArtPalette.Cream,
+                FrontierValleyArtPalette.RoofRed,
+                town.transform);
+
+            ProceduralArtFactory.Block(
+                "Station Platform",
+                new Vector3(1.50f, 0.10f, 1.50f),
+                new Vector3(2.75f, 0.16f, 0.58f),
+                FrontierValleyArtPalette.Stone,
+                town.transform);
+
+            CreateClockTower(
+                new Vector3(2.68f, 0.10f, 2.02f),
+                town.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "Town Hall",
+                new Vector3(3.20f, 0.06f, 2.60f),
+                new Vector3(1.15f, 0.82f, 0.88f),
+                FrontierValleyArtPalette.Ochre,
+                FrontierValleyArtPalette.RoofBrown,
+                town.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "General Store",
+                new Vector3(3.05f, 0.05f, 1.28f),
+                new Vector3(1.05f, 0.68f, 0.78f),
+                FrontierValleyArtPalette.Cream,
+                FrontierValleyArtPalette.RoofRed,
+                town.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "House A",
+                new Vector3(3.90f, 0.04f, 2.20f),
+                new Vector3(0.78f, 0.58f, 0.68f),
+                new Color(0.72f, 0.53f, 0.31f),
+                FrontierValleyArtPalette.RoofBrown,
+                town.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "House B",
+                new Vector3(3.75f, 0.04f, 3.00f),
+                new Vector3(0.75f, 0.54f, 0.64f),
+                new Color(0.69f, 0.44f, 0.28f),
+                FrontierValleyArtPalette.RoofRed,
+                town.transform);
+
+            CreateWaterTower(
+                new Vector3(0.85f, 0.05f, 2.75f),
+                town.transform);
+
+            CreateTownLamps(town.transform);
+            CreateTownRoads(town.transform);
+
+            _oreTownGrowth = ProceduralArtFactory.Root(
+                "Ore Unlock Town Growth",
+                Vector3.zero,
+                town.transform);
+
+            ProceduralArtFactory.FlatRoofBuilding(
+                "Freight Warehouse",
+                new Vector3(2.95f, 0.05f, 0.42f),
+                new Vector3(1.30f, 0.62f, 0.78f),
+                FrontierValleyArtPalette.Brick,
+                FrontierValleyArtPalette.RoofSlate,
+                _oreTownGrowth.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "Workers House",
+                new Vector3(4.10f, 0.04f, 1.10f),
+                new Vector3(0.72f, 0.54f, 0.62f),
+                FrontierValleyArtPalette.Cream,
+                FrontierValleyArtPalette.RoofBrown,
+                _oreTownGrowth.transform);
+
+            _grainTownGrowth = ProceduralArtFactory.Root(
+                "Grain Unlock Town Growth",
+                Vector3.zero,
+                town.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "Frontier Hotel",
+                new Vector3(4.55f, 0.04f, 2.55f),
+                new Vector3(1.00f, 0.85f, 0.72f),
+                new Color(0.74f, 0.54f, 0.32f),
+                FrontierValleyArtPalette.RoofRed,
+                _grainTownGrowth.transform);
+
+            ProceduralArtFactory.FlatRoofBuilding(
+                "Market Hall",
+                new Vector3(4.45f, 0.04f, 1.60f),
+                new Vector3(1.05f, 0.56f, 0.68f),
+                FrontierValleyArtPalette.Ochre,
+                FrontierValleyArtPalette.RoofBrown,
+                _grainTownGrowth.transform);
+
+            _oreTownGrowth.SetActive(false);
+            _grainTownGrowth.SetActive(false);
+        }
+
+        private void CreateLandscapeDetails()
+        {
+            var forest = ProceduralArtFactory.Root(
+                "Timber Forest",
+                Vector3.zero);
+
+            for (var row = 0; row < 4; row++)
+            {
+                for (var col = 0; col < 5; col++)
                 {
-                    var t = sleeperCount == 0 ? 0f : sleeper / (float)sleeperCount;
-                    var z = Mathf.Lerp(-length * 0.5f, length * 0.5f, t);
+                    var position = new Vector3(
+                        -6.25f + col * 0.62f + (row % 2) * 0.18f,
+                        0.05f,
+                        -3.55f + row * 0.58f);
 
-                    CreateLocalBlock(
-                        "Sleeper",
-                        segment.transform,
-                        new Vector3(0f, -0.22f, z),
-                        new Vector3(0.74f, 0.055f, 0.12f),
-                        new Color(0.34f, 0.24f, 0.14f));
+                    ProceduralArtFactory.Tree(
+                        position,
+                        0.72f + ((row + col) % 3) * 0.08f,
+                        forest.transform,
+                        pine: true);
                 }
             }
+
+            for (var i = 0; i < 9; i++)
+            {
+                ProceduralArtFactory.Tree(
+                    new Vector3(
+                        -1.50f + i * 0.62f,
+                        0.04f,
+                        3.55f + (i % 2) * 0.18f),
+                    0.66f + (i % 3) * 0.06f,
+                    null,
+                    pine: i % 2 == 0);
+            }
+
+            ProceduralArtFactory.RockCluster(
+                new Vector3(-5.75f, 0.18f, 2.75f),
+                null,
+                1.20f);
+
+            ProceduralArtFactory.RockCluster(
+                new Vector3(-4.65f, 0.12f, 3.25f),
+                null,
+                0.90f);
+
+            ProceduralArtFactory.RockCluster(
+                new Vector3(-3.65f, 0.09f, 2.95f),
+                null,
+                0.62f);
+
+            CreateFarmFields();
+            CreateTracksideDetails();
         }
 
         private static GameObject CreateProducerSite(
@@ -318,7 +504,10 @@ namespace FrontierRail.Runtime
                 case RouteId.Grain:
                     return CreateFarm(position, parent);
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(routeId), routeId, null);
+                    throw new ArgumentOutOfRangeException(
+                        nameof(routeId),
+                        routeId,
+                        null);
             }
         }
 
@@ -336,194 +525,275 @@ namespace FrontierRail.Runtime
                     CreateFoundry(position, parent);
                     break;
                 case RouteId.Grain:
-                    CreateTown(position, parent);
+                    CreateFreightStation(position, parent);
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(routeId), routeId, null);
+                    throw new ArgumentOutOfRangeException(
+                        nameof(routeId),
+                        routeId,
+                        null);
             }
         }
 
-        private static GameObject CreateTimberCamp(Vector3 position, Transform parent)
-        {
-            var root = CreateBuildingRoot("Timber Camp", position, parent);
-
-            CreateCabin(
-                root.transform,
-                new Vector3(0f, 0.36f, 0f),
-                new Color(0.49f, 0.31f, 0.16f),
-                new Color(0.31f, 0.16f, 0.10f));
-
-            for (var i = 0; i < 4; i++)
-            {
-                CreateCylinder(
-                    "Log",
-                    position + new Vector3(0.85f, 0.15f + i * 0.11f, -0.45f),
-                    new Vector3(0.12f, 0.62f, 0.12f),
-                    new Color(0.38f, 0.22f, 0.10f),
-                    root.transform,
-                    Quaternion.Euler(0f, 0f, 90f));
-            }
-
-            return root;
-        }
-
-        private static GameObject CreateMine(Vector3 position, Transform parent)
-        {
-            var root = CreateBuildingRoot("Iron Mine", position, parent);
-
-            CreateBlock(
-                "Rock Face",
-                position + new Vector3(-0.10f, 0.52f, 0.28f),
-                new Vector3(1.55f, 1.15f, 1.25f),
-                new Color(0.31f, 0.32f, 0.33f),
-                root.transform);
-
-            CreateBlock(
-                "Mine Portal",
-                position + new Vector3(0.05f, 0.42f, -0.40f),
-                new Vector3(0.76f, 0.72f, 0.20f),
-                new Color(0.12f, 0.11f, 0.10f),
-                root.transform);
-
-            CreateBlock(
-                "Portal Beam",
-                position + new Vector3(0.05f, 0.85f, -0.50f),
-                new Vector3(0.95f, 0.16f, 0.18f),
-                new Color(0.39f, 0.23f, 0.12f),
-                root.transform);
-
-            return root;
-        }
-
-        private static GameObject CreateFarm(Vector3 position, Transform parent)
-        {
-            var root = CreateBuildingRoot("Wheat Farm", position, parent);
-
-            CreateCabin(
-                root.transform,
-                new Vector3(0f, 0.38f, 0f),
-                new Color(0.68f, 0.25f, 0.16f),
-                new Color(0.33f, 0.14f, 0.10f));
-
-            CreateCylinder(
-                "Silo",
-                position + new Vector3(0.95f, 0.48f, 0.10f),
-                new Vector3(0.34f, 0.62f, 0.34f),
-                new Color(0.73f, 0.66f, 0.48f),
-                root.transform);
-
-            CreateCylinder(
-                "Silo Roof",
-                position + new Vector3(0.95f, 1.16f, 0.10f),
-                new Vector3(0.39f, 0.10f, 0.39f),
-                new Color(0.45f, 0.38f, 0.26f),
-                root.transform);
-
-            return root;
-        }
-
-        private static void CreateSawmill(Vector3 position, Transform parent)
-        {
-            var root = CreateBuildingRoot("Sawmill", position, parent);
-
-            CreateCabin(
-                root.transform,
-                new Vector3(0f, 0.40f, 0f),
-                new Color(0.62f, 0.40f, 0.20f),
-                new Color(0.34f, 0.19f, 0.11f));
-
-            CreateBlock(
-                "Lumber Stack",
-                position + new Vector3(-0.92f, 0.22f, 0.25f),
-                new Vector3(0.82f, 0.42f, 0.85f),
-                new Color(0.57f, 0.39f, 0.20f),
-                root.transform);
-        }
-
-        private static void CreateFoundry(Vector3 position, Transform parent)
-        {
-            var root = CreateBuildingRoot("Foundry", position, parent);
-
-            CreateBlock(
-                "Foundry Hall",
-                position + new Vector3(0f, 0.46f, 0f),
-                new Vector3(1.65f, 0.92f, 1.25f),
-                new Color(0.43f, 0.28f, 0.20f),
-                root.transform);
-
-            CreateCylinder(
-                "Chimney Left",
-                position + new Vector3(-0.48f, 1.26f, 0.15f),
-                new Vector3(0.18f, 0.82f, 0.18f),
-                new Color(0.25f, 0.22f, 0.20f),
-                root.transform);
-
-            CreateCylinder(
-                "Chimney Right",
-                position + new Vector3(0.36f, 1.08f, -0.16f),
-                new Vector3(0.15f, 0.68f, 0.15f),
-                new Color(0.25f, 0.22f, 0.20f),
-                root.transform);
-        }
-
-        private static void CreateTown(Vector3 position, Transform parent)
-        {
-            var root = CreateBuildingRoot("Frontier Town", position, parent);
-
-            CreateCabin(
-                root.transform,
-                new Vector3(-0.48f, 0.34f, -0.12f),
-                new Color(0.71f, 0.46f, 0.23f),
-                new Color(0.42f, 0.17f, 0.10f));
-
-            CreateCabin(
-                root.transform,
-                new Vector3(0.58f, 0.30f, 0.22f),
-                new Color(0.78f, 0.58f, 0.30f),
-                new Color(0.39f, 0.18f, 0.12f));
-
-            CreateBlock(
-                "Station Platform",
-                position + new Vector3(0f, 0.05f, -0.72f),
-                new Vector3(2.2f, 0.10f, 0.48f),
-                new Color(0.49f, 0.37f, 0.24f),
-                root.transform);
-        }
-
-        private static GameObject CreateBuildingRoot(
-            string name,
+        private static GameObject CreateTimberCamp(
             Vector3 position,
             Transform parent)
         {
-            var root = new GameObject(name);
-            root.transform.SetParent(parent, true);
-            root.transform.position = position;
+            var root = ProceduralArtFactory.Root(
+                "Timber Camp",
+                position,
+                parent);
+
+            ProceduralArtFactory.GableBuilding(
+                "Foreman Cabin",
+                position + new Vector3(0.30f, 0.02f, 0.38f),
+                new Vector3(1.05f, 0.62f, 0.78f),
+                FrontierValleyArtPalette.Timber,
+                FrontierValleyArtPalette.RoofBrown,
+                root.transform);
+
+            for (var stack = 0; stack < 3; stack++)
+            {
+                for (var log = 0; log < 4; log++)
+                {
+                    ProceduralArtFactory.Cylinder(
+                        "Cut Log",
+                        position + new Vector3(
+                            -0.95f + stack * 0.28f,
+                            0.14f + log * 0.11f,
+                            -0.35f),
+                        new Vector3(0.09f, 0.46f, 0.09f),
+                        FrontierValleyArtPalette.TimberDark,
+                        root.transform,
+                        Quaternion.Euler(0f, 0f, 90f));
+                }
+            }
+
+            ProceduralArtFactory.FenceLine(
+                position + new Vector3(-1.35f, 0f, 0.95f),
+                position + new Vector3(1.35f, 0f, 0.95f),
+                6,
+                root.transform);
+
             return root;
         }
 
-        private static void CreateCabin(
-            Transform parent,
-            Vector3 localOffset,
-            Color wallColor,
-            Color roofColor)
+        private static GameObject CreateMine(
+            Vector3 position,
+            Transform parent)
         {
-            var position = parent.position + localOffset;
-
-            CreateBlock(
-                "Building",
+            var root = ProceduralArtFactory.Root(
+                "Iron Mine",
                 position,
-                new Vector3(1.45f, 0.85f, 1.18f),
-                wallColor,
                 parent);
 
-            var roof = CreateBlock(
-                "Roof",
-                position + new Vector3(0f, 0.58f, 0f),
-                new Vector3(1.62f, 0.26f, 1.38f),
-                roofColor,
+            ProceduralArtFactory.Sphere(
+                "Mine Mountain",
+                position + new Vector3(-0.18f, 0.48f, 0.42f),
+                new Vector3(1.55f, 1.18f, 1.35f),
+                FrontierValleyArtPalette.StoneDark,
+                root.transform);
+
+            ProceduralArtFactory.Block(
+                "Mine Portal",
+                position + new Vector3(0f, 0.42f, -0.64f),
+                new Vector3(0.78f, 0.72f, 0.18f),
+                new Color(0.09f, 0.08f, 0.08f),
+                root.transform);
+
+            ProceduralArtFactory.Block(
+                "Portal Beam",
+                position + new Vector3(0f, 0.86f, -0.71f),
+                new Vector3(1.02f, 0.13f, 0.18f),
+                FrontierValleyArtPalette.Timber,
+                root.transform);
+
+            ProceduralArtFactory.Block(
+                "Ore Hopper",
+                position + new Vector3(1.02f, 0.47f, -0.08f),
+                new Vector3(0.75f, 0.65f, 0.72f),
+                FrontierValleyArtPalette.Iron,
+                root.transform);
+
+            CreateMineHeadframe(
+                position + new Vector3(0.72f, 0f, 0.65f),
+                root.transform);
+
+            return root;
+        }
+
+        private static GameObject CreateFarm(
+            Vector3 position,
+            Transform parent)
+        {
+            var root = ProceduralArtFactory.Root(
+                "Wheat Farm",
+                position,
                 parent);
 
-            roof.transform.rotation = Quaternion.Euler(0f, 0f, 7f);
+            ProceduralArtFactory.GableBuilding(
+                "Barn",
+                position + new Vector3(0.28f, 0.03f, 0.12f),
+                new Vector3(1.25f, 0.82f, 0.92f),
+                FrontierValleyArtPalette.Brick,
+                FrontierValleyArtPalette.RoofBrown,
+                root.transform);
+
+            ProceduralArtFactory.Cylinder(
+                "Grain Silo",
+                position + new Vector3(-0.92f, 0.55f, 0.20f),
+                new Vector3(0.34f, 0.55f, 0.34f),
+                FrontierValleyArtPalette.Cream,
+                root.transform);
+
+            ProceduralArtFactory.Cylinder(
+                "Silo Cap",
+                position + new Vector3(-0.92f, 1.18f, 0.20f),
+                new Vector3(0.39f, 0.08f, 0.39f),
+                FrontierValleyArtPalette.RoofSlate,
+                root.transform);
+
+            CreateWindmill(
+                position + new Vector3(1.15f, 0f, 0.65f),
+                root.transform);
+
+            return root;
+        }
+
+        private static void CreateSawmill(
+            Vector3 position,
+            Transform parent)
+        {
+            var root = ProceduralArtFactory.Root(
+                "Sawmill",
+                position,
+                parent);
+
+            ProceduralArtFactory.GableBuilding(
+                "Mill Hall",
+                position + new Vector3(0f, 0.03f, 0f),
+                new Vector3(1.45f, 0.78f, 0.98f),
+                FrontierValleyArtPalette.Ochre,
+                FrontierValleyArtPalette.RoofBrown,
+                root.transform);
+
+            ProceduralArtFactory.Block(
+                "Lumber Stack",
+                position + new Vector3(-1.02f, 0.27f, 0.24f),
+                new Vector3(0.82f, 0.48f, 0.72f),
+                FrontierValleyArtPalette.Timber,
+                root.transform);
+
+            var wheel = ProceduralArtFactory.Cylinder(
+                "Saw Wheel",
+                position + new Vector3(0.86f, 0.47f, -0.34f),
+                new Vector3(0.38f, 0.08f, 0.38f),
+                FrontierValleyArtPalette.Iron,
+                root.transform,
+                Quaternion.Euler(0f, 0f, 90f));
+            wheel.AddComponent<FrontierValleySpinner>().DegreesPerSecond = 45f;
+        }
+
+        private static void CreateFoundry(
+            Vector3 position,
+            Transform parent)
+        {
+            var root = ProceduralArtFactory.Root(
+                "Foundry",
+                position,
+                parent);
+
+            ProceduralArtFactory.FlatRoofBuilding(
+                "Foundry Hall",
+                position + new Vector3(0f, 0.03f, 0f),
+                new Vector3(1.55f, 0.78f, 1.02f),
+                FrontierValleyArtPalette.Brick,
+                FrontierValleyArtPalette.RoofSlate,
+                root.transform);
+
+            CreateChimney(
+                position + new Vector3(-0.46f, 0f, 0.22f),
+                1.35f,
+                root.transform);
+
+            CreateChimney(
+                position + new Vector3(0.50f, 0f, -0.18f),
+                1.05f,
+                root.transform);
+
+            CreateSmokePuffs(
+                position + new Vector3(-0.46f, 1.92f, 0.22f),
+                root.transform);
+        }
+
+        private static void CreateFreightStation(
+            Vector3 position,
+            Transform parent)
+        {
+            var root = ProceduralArtFactory.Root(
+                "Frontier Freight Station",
+                position,
+                parent);
+
+            ProceduralArtFactory.Block(
+                "Freight Platform",
+                position + new Vector3(0f, 0.09f, 0f),
+                new Vector3(2.15f, 0.18f, 0.62f),
+                FrontierValleyArtPalette.Stone,
+                root.transform);
+
+            ProceduralArtFactory.GableBuilding(
+                "Freight Office",
+                position + new Vector3(0.65f, 0.12f, 0.52f),
+                new Vector3(0.90f, 0.62f, 0.72f),
+                FrontierValleyArtPalette.Cream,
+                FrontierValleyArtPalette.RoofRed,
+                root.transform);
+
+            ProceduralArtFactory.Block(
+                "Crate Stack",
+                position + new Vector3(-0.72f, 0.28f, 0.32f),
+                new Vector3(0.72f, 0.48f, 0.62f),
+                FrontierValleyArtPalette.Timber,
+                root.transform);
+        }
+
+        private static GameObject CreateTrain(
+            RouteId routeId,
+            Vector3 position,
+            Color color,
+            Transform parent)
+        {
+            var root = ProceduralArtFactory.Root(
+                routeId + " Freight Train",
+                position,
+                parent);
+
+            ProceduralArtFactory.SteamLocomotive(
+                "Steam Engine",
+                position,
+                color,
+                root.transform);
+
+            var cargoColor = routeId == RouteId.Timber
+                ? FrontierValleyArtPalette.Timber
+                : routeId == RouteId.Ore
+                    ? FrontierValleyArtPalette.Iron
+                    : FrontierValleyArtPalette.Wheat;
+
+            ProceduralArtFactory.FreightCar(
+                "Freight Car A",
+                position + new Vector3(0f, 0f, -1.55f),
+                cargoColor,
+                root.transform);
+
+            ProceduralArtFactory.FreightCar(
+                "Freight Car B",
+                position + new Vector3(0f, 0f, -2.55f),
+                cargoColor * 0.92f,
+                root.transform);
+
+            return root;
         }
 
         private static GameObject CreateMilestoneOne(
@@ -531,22 +801,36 @@ namespace FrontierRail.Runtime
             Vector3 position,
             Transform parent)
         {
-            if (routeId == RouteId.Grain)
+            var root = ProceduralArtFactory.Root(
+                routeId + " Milestone I",
+                position,
+                parent);
+
+            switch (routeId)
             {
-                return CreateCylinder(
-                    "Milestone Water Tower",
-                    position + new Vector3(-0.82f, 1.15f, 0.55f),
-                    new Vector3(0.26f, 0.72f, 0.26f),
-                    new Color(0.42f, 0.30f, 0.18f),
-                    parent);
+                case RouteId.Timber:
+                    ProceduralArtFactory.Block(
+                        "Extra Lumber Yard",
+                        position + new Vector3(-1.30f, 0.30f, 0.72f),
+                        new Vector3(0.92f, 0.52f, 0.82f),
+                        FrontierValleyArtPalette.Timber,
+                        root.transform);
+                    break;
+
+                case RouteId.Ore:
+                    CreateMineHeadframe(
+                        position + new Vector3(-1.05f, 0f, 0.85f),
+                        root.transform);
+                    break;
+
+                case RouteId.Grain:
+                    CreateWaterTower(
+                        position + new Vector3(-1.20f, 0f, 0.80f),
+                        root.transform);
+                    break;
             }
 
-            return CreateCylinder(
-                "Milestone Chimney",
-                position + new Vector3(0.62f, 1.45f, 0.42f),
-                new Vector3(0.20f, 0.72f, 0.20f),
-                new Color(0.28f, 0.23f, 0.20f),
-                parent);
+            return root;
         }
 
         private static GameObject CreateMilestoneTwo(
@@ -554,278 +838,358 @@ namespace FrontierRail.Runtime
             Vector3 position,
             Transform parent)
         {
-            var color = routeId == RouteId.Ore
-                ? new Color(0.34f, 0.32f, 0.31f)
-                : new Color(0.54f, 0.36f, 0.19f);
-
-            return CreateBlock(
-                "Milestone Annex",
-                position + new Vector3(-0.90f, 0.36f, 0.48f),
-                new Vector3(0.82f, 0.72f, 0.82f),
-                color,
-                parent);
-        }
-
-        private static GameObject CreateTrain(
-            Vector3 position,
-            Color color,
-            Transform parent)
-        {
-            var root = new GameObject("Train");
-            root.transform.SetParent(parent, true);
-            root.transform.position = position;
-
-            CreateBlock(
-                "Engine",
+            var root = ProceduralArtFactory.Root(
+                routeId + " Milestone II",
                 position,
-                new Vector3(0.62f, 0.50f, 1.15f),
-                color,
-                root.transform);
+                parent);
 
-            CreateBlock(
-                "Cab",
-                position + new Vector3(0f, 0.42f, -0.24f),
-                new Vector3(0.58f, 0.48f, 0.54f),
-                color * 0.82f,
-                root.transform);
+            var wallColor = routeId == RouteId.Ore
+                ? FrontierValleyArtPalette.Stone
+                : FrontierValleyArtPalette.Ochre;
 
-            CreateCylinder(
-                "Stack",
-                position + new Vector3(0f, 0.52f, 0.31f),
-                new Vector3(0.13f, 0.32f, 0.13f),
-                new Color(0.16f, 0.16f, 0.16f),
+            ProceduralArtFactory.GableBuilding(
+                "Expanded Works",
+                position + new Vector3(1.30f, 0.02f, 0.82f),
+                new Vector3(0.90f, 0.62f, 0.72f),
+                wallColor,
+                FrontierValleyArtPalette.RoofBrown,
                 root.transform);
-
-            CreateBlock(
-                "Cargo Car",
-                position + new Vector3(0f, -0.02f, -1.05f),
-                new Vector3(0.62f, 0.38f, 0.78f),
-                color * 0.72f,
-                root.transform);
-
-            CreateWheelPair(root.transform, position + new Vector3(0f, -0.28f, 0.35f));
-            CreateWheelPair(root.transform, position + new Vector3(0f, -0.28f, -0.35f));
-            CreateWheelPair(root.transform, position + new Vector3(0f, -0.28f, -1.05f));
 
             return root;
         }
 
-        private static void CreateWheelPair(Transform parent, Vector3 position)
+        private static void CreateFarmFields()
         {
-            CreateCylinder(
-                "Wheel L",
-                position + new Vector3(-0.34f, 0f, 0f),
-                new Vector3(0.12f, 0.08f, 0.12f),
-                new Color(0.11f, 0.11f, 0.11f),
-                parent,
-                Quaternion.Euler(0f, 0f, 90f));
+            var field = ProceduralArtFactory.Root(
+                "Wheat Fields",
+                Vector3.zero);
 
-            CreateCylinder(
-                "Wheel R",
-                position + new Vector3(0.34f, 0f, 0f),
-                new Vector3(0.12f, 0.08f, 0.12f),
-                new Color(0.11f, 0.11f, 0.11f),
-                parent,
-                Quaternion.Euler(0f, 0f, 90f));
+            for (var row = 0; row < 8; row++)
+            {
+                ProceduralArtFactory.Block(
+                    "Crop Row",
+                    new Vector3(
+                        -5.30f,
+                        0.04f,
+                        -0.20f + row * 0.25f),
+                    new Vector3(1.75f, 0.055f, 0.10f),
+                    row % 2 == 0
+                        ? FrontierValleyArtPalette.Wheat
+                        : new Color(0.67f, 0.52f, 0.18f),
+                    field.transform);
+            }
+
+            ProceduralArtFactory.FenceLine(
+                new Vector3(-6.20f, 0f, -0.42f),
+                new Vector3(-4.25f, 0f, -0.42f),
+                6,
+                field.transform);
+
+            ProceduralArtFactory.FenceLine(
+                new Vector3(-6.20f, 0f, 1.85f),
+                new Vector3(-4.25f, 0f, 1.85f),
+                6,
+                field.transform);
         }
 
-        private static void CreateHill(Vector3 position, Vector3 scale, Color color)
+        private static void CreateTracksideDetails()
         {
-            CreateSphere("Hill", position, scale, color);
+            ProceduralArtFactory.RockCluster(
+                new Vector3(-2.85f, 0.09f, -2.65f),
+                null,
+                0.52f);
+
+            ProceduralArtFactory.RockCluster(
+                new Vector3(0.05f, 0.08f, -2.80f),
+                null,
+                0.42f);
+
+            ProceduralArtFactory.Tree(
+                new Vector3(-2.65f, 0.04f, -2.95f),
+                0.62f,
+                null,
+                pine: true);
+
+            ProceduralArtFactory.Tree(
+                new Vector3(-1.95f, 0.04f, -2.95f),
+                0.68f,
+                null,
+                pine: true);
+
+            ProceduralArtFactory.Tree(
+                new Vector3(0.55f, 0.04f, 3.05f),
+                0.72f);
+
+            ProceduralArtFactory.Tree(
+                new Vector3(1.15f, 0.04f, 3.20f),
+                0.65f);
         }
 
-        private static void CreateRiverSegment(Vector3 start, Vector3 end, float width)
+        private static void CreateClockTower(
+            Vector3 position,
+            Transform parent)
+        {
+            ProceduralArtFactory.Block(
+                "Clock Tower",
+                position + new Vector3(0f, 0.58f, 0f),
+                new Vector3(0.54f, 1.16f, 0.54f),
+                FrontierValleyArtPalette.Cream,
+                parent);
+
+            ProceduralArtFactory.Block(
+                "Tower Roof",
+                position + new Vector3(0f, 1.26f, 0f),
+                new Vector3(0.70f, 0.18f, 0.70f),
+                FrontierValleyArtPalette.RoofRed,
+                parent);
+
+            ProceduralArtFactory.Cylinder(
+                "Clock Face",
+                position + new Vector3(0f, 0.88f, -0.29f),
+                new Vector3(0.19f, 0.03f, 0.19f),
+                new Color(0.92f, 0.88f, 0.72f),
+                parent,
+                Quaternion.Euler(90f, 0f, 0f));
+        }
+
+        private static void CreateWaterTower(
+            Vector3 position,
+            Transform parent)
+        {
+            ProceduralArtFactory.Cylinder(
+                "Water Tank",
+                position + new Vector3(0f, 1.15f, 0f),
+                new Vector3(0.40f, 0.34f, 0.40f),
+                FrontierValleyArtPalette.Timber,
+                parent);
+
+            for (var i = 0; i < 4; i++)
+            {
+                var x = i < 2 ? -0.27f : 0.27f;
+                var z = i % 2 == 0 ? -0.27f : 0.27f;
+
+                ProceduralArtFactory.Block(
+                    "Tower Leg",
+                    position + new Vector3(x, 0.55f, z),
+                    new Vector3(0.08f, 1.10f, 0.08f),
+                    FrontierValleyArtPalette.TimberDark,
+                    parent);
+            }
+        }
+
+        private static void CreateTownLamps(Transform parent)
+        {
+            var lampPositions = new[]
+            {
+                new Vector3(1.05f, 0f, 2.10f),
+                new Vector3(2.55f, 0f, 1.55f),
+                new Vector3(3.60f, 0f, 2.00f)
+            };
+
+            foreach (var position in lampPositions)
+            {
+                ProceduralArtFactory.Block(
+                    "Lamp Post",
+                    position + new Vector3(0f, 0.42f, 0f),
+                    new Vector3(0.055f, 0.84f, 0.055f),
+                    FrontierValleyArtPalette.Iron,
+                    parent);
+
+                var lamp = ProceduralArtFactory.Sphere(
+                    "Lamp",
+                    position + new Vector3(0f, 0.88f, 0f),
+                    new Vector3(0.13f, 0.13f, 0.13f),
+                    FrontierValleyArtPalette.Lamp,
+                    parent);
+
+                var light = lamp.AddComponent<Light>();
+                light.type = LightType.Point;
+                light.range = 2.2f;
+                light.intensity = 0.45f;
+                light.color = FrontierValleyArtPalette.Lamp;
+            }
+        }
+
+        private static void CreateTownRoads(Transform parent)
+        {
+            ProceduralArtFactory.RoadSegment(
+                new Vector3(0.80f, 0.02f, 2.40f),
+                new Vector3(4.45f, 0.02f, 2.40f),
+                0.48f,
+                parent);
+
+            ProceduralArtFactory.RoadSegment(
+                new Vector3(2.55f, 0.02f, 0.55f),
+                new Vector3(2.55f, 0.02f, 3.25f),
+                0.44f,
+                parent);
+        }
+
+        private static void CreateMineHeadframe(
+            Vector3 position,
+            Transform parent)
+        {
+            var root = ProceduralArtFactory.Root(
+                "Mine Headframe",
+                position,
+                parent);
+
+            ProceduralArtFactory.Block(
+                "Leg Left",
+                position + new Vector3(-0.34f, 0.62f, 0f),
+                new Vector3(0.10f, 1.24f, 0.10f),
+                FrontierValleyArtPalette.TimberDark,
+                root.transform,
+                Quaternion.Euler(0f, 0f, -8f));
+
+            ProceduralArtFactory.Block(
+                "Leg Right",
+                position + new Vector3(0.34f, 0.62f, 0f),
+                new Vector3(0.10f, 1.24f, 0.10f),
+                FrontierValleyArtPalette.TimberDark,
+                root.transform,
+                Quaternion.Euler(0f, 0f, 8f));
+
+            ProceduralArtFactory.Block(
+                "Headframe Beam",
+                position + new Vector3(0f, 1.25f, 0f),
+                new Vector3(0.86f, 0.12f, 0.12f),
+                FrontierValleyArtPalette.Timber,
+                root.transform);
+
+            var wheel = ProceduralArtFactory.Cylinder(
+                "Headframe Wheel",
+                position + new Vector3(0f, 1.45f, 0f),
+                new Vector3(0.22f, 0.05f, 0.22f),
+                FrontierValleyArtPalette.Iron,
+                root.transform,
+                Quaternion.Euler(90f, 0f, 0f));
+            wheel.AddComponent<FrontierValleySpinner>().DegreesPerSecond = 18f;
+        }
+
+        private static void CreateWindmill(
+            Vector3 position,
+            Transform parent)
+        {
+            ProceduralArtFactory.Block(
+                "Windmill Tower",
+                position + new Vector3(0f, 0.62f, 0f),
+                new Vector3(0.22f, 1.24f, 0.22f),
+                FrontierValleyArtPalette.TimberDark,
+                parent);
+
+            var rotor = ProceduralArtFactory.Root(
+                "Windmill Rotor",
+                position + new Vector3(0f, 1.28f, -0.14f),
+                parent);
+
+            ProceduralArtFactory.Block(
+                "Blade A",
+                rotor.transform.position,
+                new Vector3(1.25f, 0.09f, 0.06f),
+                FrontierValleyArtPalette.Cream,
+                rotor.transform);
+
+            ProceduralArtFactory.Block(
+                "Blade B",
+                rotor.transform.position,
+                new Vector3(0.09f, 1.25f, 0.06f),
+                FrontierValleyArtPalette.Cream,
+                rotor.transform);
+
+            rotor.AddComponent<FrontierValleySpinner>().DegreesPerSecond = 22f;
+        }
+
+        private static void CreateChimney(
+            Vector3 position,
+            float height,
+            Transform parent)
+        {
+            ProceduralArtFactory.Cylinder(
+                "Brick Chimney",
+                position + new Vector3(0f, height * 0.5f, 0f),
+                new Vector3(0.16f, height * 0.5f, 0.16f),
+                FrontierValleyArtPalette.BrickDark,
+                parent);
+        }
+
+        private static void CreateSmokePuffs(
+            Vector3 origin,
+            Transform parent)
+        {
+            for (var i = 0; i < 3; i++)
+            {
+                var puff = ProceduralArtFactory.Sphere(
+                    "Smoke Puff",
+                    origin + new Vector3(
+                        i * 0.10f,
+                        i * 0.34f,
+                        i * 0.05f),
+                    Vector3.one * (0.22f + i * 0.08f),
+                    FrontierValleyArtPalette.Smoke,
+                    parent);
+
+                var bob = puff.AddComponent<FrontierValleyBob>();
+                bob.Amplitude = 0.05f + i * 0.015f;
+                bob.Speed = 0.75f + i * 0.08f;
+            }
+        }
+
+        private static void CreateRiverSegment(
+            Vector3 start,
+            Vector3 end,
+            float width)
         {
             var direction = end - start;
             var midpoint = (start + end) * 0.5f;
-            var rotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+            var rotation = Quaternion.LookRotation(
+                direction.normalized,
+                Vector3.up);
 
-            var segment = CreateBlock(
+            ProceduralArtFactory.Block(
                 "River",
                 midpoint,
-                new Vector3(width, 0.07f, direction.magnitude + 0.18f),
-                new Color(0.24f, 0.52f, 0.68f));
-
-            segment.transform.rotation = rotation;
-        }
-
-        private static void CreateBridge(Vector3 position, Quaternion rotation)
-        {
-            var bridge = new GameObject("Stone Bridge");
-            bridge.transform.position = position;
-            bridge.transform.rotation = rotation;
-
-            CreateLocalBlock(
-                "Bridge Deck",
-                bridge.transform,
-                Vector3.zero,
-                new Vector3(1.10f, 0.18f, 1.35f),
-                new Color(0.47f, 0.42f, 0.34f));
-
-            CreateLocalBlock(
-                "Bridge Wall L",
-                bridge.transform,
-                new Vector3(-0.50f, 0.18f, 0f),
-                new Vector3(0.12f, 0.32f, 1.35f),
-                new Color(0.40f, 0.37f, 0.31f));
-
-            CreateLocalBlock(
-                "Bridge Wall R",
-                bridge.transform,
-                new Vector3(0.50f, 0.18f, 0f),
-                new Vector3(0.12f, 0.32f, 1.35f),
-                new Color(0.40f, 0.37f, 0.31f));
-        }
-
-        private static void CreateFieldRows(Vector3 origin)
-        {
-            for (var row = 0; row < 5; row++)
-            {
-                CreateBlock(
-                    "Crop Row",
-                    origin + new Vector3(0f, 0.01f, row * 0.22f),
-                    new Vector3(2.2f, 0.05f, 0.10f),
-                    new Color(0.72f, 0.58f, 0.23f));
-            }
-        }
-
-        private static void CreateTree(Vector3 position, float scale)
-        {
-            CreateCylinder(
-                "Tree Trunk",
-                position,
-                new Vector3(0.12f * scale, 0.46f * scale, 0.12f * scale),
-                new Color(0.34f, 0.21f, 0.11f));
-
-            CreateSphere(
-                "Tree Crown",
-                position + new Vector3(0f, 0.52f * scale, 0f),
-                new Vector3(0.58f * scale, 0.72f * scale, 0.58f * scale),
-                new Color(0.18f, 0.39f, 0.18f));
-        }
-
-        private static void CreateRockCluster(Vector3 position)
-        {
-            CreateRock(position, 0.58f);
-            CreateRock(position + new Vector3(0.48f, 0.03f, 0.18f), 0.40f);
-            CreateRock(position + new Vector3(-0.34f, 0.02f, 0.24f), 0.32f);
-        }
-
-        private static void CreateRock(Vector3 position, float size)
-        {
-            var rock = CreateSphere(
-                "Rock",
-                position,
-                new Vector3(size, size * 0.60f, size * 0.82f),
-                new Color(0.40f, 0.41f, 0.40f));
-            rock.transform.rotation = Quaternion.Euler(0f, 28f, 8f);
-        }
-
-        private static GameObject CreateLocalBlock(
-            string name,
-            Transform parent,
-            Vector3 localPosition,
-            Vector3 localScale,
-            Color color)
-        {
-            var primitive = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            primitive.name = name;
-            primitive.transform.SetParent(parent, false);
-            primitive.transform.localPosition = localPosition;
-            primitive.transform.localScale = localScale;
-            ApplyColorAndStripCollider(primitive, color);
-            return primitive;
-        }
-
-        private static GameObject CreateBlock(
-            string name,
-            Vector3 position,
-            Vector3 scale,
-            Color color,
-            Transform parent = null)
-        {
-            return CreatePrimitive(
-                PrimitiveType.Cube,
-                name,
-                position,
-                scale,
-                color,
-                parent,
-                Quaternion.identity);
-        }
-
-        private static GameObject CreateSphere(
-            string name,
-            Vector3 position,
-            Vector3 scale,
-            Color color,
-            Transform parent = null)
-        {
-            return CreatePrimitive(
-                PrimitiveType.Sphere,
-                name,
-                position,
-                scale,
-                color,
-                parent,
-                Quaternion.identity);
-        }
-
-        private static GameObject CreateCylinder(
-            string name,
-            Vector3 position,
-            Vector3 scale,
-            Color color,
-            Transform parent = null,
-            Quaternion rotation = default(Quaternion))
-        {
-            if (rotation == default(Quaternion))
-            {
-                rotation = Quaternion.identity;
-            }
-
-            return CreatePrimitive(
-                PrimitiveType.Cylinder,
-                name,
-                position,
-                scale,
-                color,
-                parent,
+                new Vector3(
+                    width,
+                    0.055f,
+                    direction.magnitude + 0.20f),
+                FrontierValleyArtPalette.Water,
+                null,
                 rotation);
         }
 
-        private static GameObject CreatePrimitive(
-            PrimitiveType type,
-            string name,
+        private static void CreateStoneBridge(
             Vector3 position,
-            Vector3 scale,
-            Color color,
-            Transform parent,
             Quaternion rotation)
         {
-            var primitive = GameObject.CreatePrimitive(type);
-            primitive.name = name;
-            primitive.transform.SetParent(parent, true);
-            primitive.transform.position = position;
-            primitive.transform.rotation = rotation;
-            primitive.transform.localScale = scale;
-            ApplyColorAndStripCollider(primitive, color);
-            return primitive;
-        }
+            var bridge = ProceduralArtFactory.Root(
+                "Stone Bridge",
+                position);
+            bridge.transform.rotation = rotation;
 
-        private static void ApplyColorAndStripCollider(GameObject primitive, Color color)
-        {
-            var renderer = primitive.GetComponent<Renderer>();
-            if (renderer != null)
-            {
-                renderer.material.color = color;
-            }
+            ProceduralArtFactory.Block(
+                "Bridge Deck",
+                position,
+                new Vector3(1.08f, 0.18f, 1.48f),
+                FrontierValleyArtPalette.Stone,
+                bridge.transform,
+                rotation);
 
-            var collider = primitive.GetComponent<Collider>();
-            if (collider != null)
-            {
-                UnityEngine.Object.Destroy(collider);
-            }
+            ProceduralArtFactory.Block(
+                "Bridge Wall Left",
+                position + rotation * new Vector3(-0.48f, 0.22f, 0f),
+                new Vector3(0.12f, 0.32f, 1.48f),
+                FrontierValleyArtPalette.StoneDark,
+                bridge.transform,
+                rotation);
+
+            ProceduralArtFactory.Block(
+                "Bridge Wall Right",
+                position + rotation * new Vector3(0.48f, 0.22f, 0f),
+                new Vector3(0.12f, 0.32f, 1.48f),
+                FrontierValleyArtPalette.StoneDark,
+                bridge.transform,
+                rotation);
         }
 
         private static void ConfigureCamera()
@@ -840,15 +1204,20 @@ namespace FrontierRail.Runtime
             }
 
             camera.orthographic = true;
-            camera.orthographicSize = 5.7f;
-            camera.transform.position = new Vector3(0f, 10.4f, -11.8f);
-            camera.transform.LookAt(new Vector3(0f, 0.15f, 0.05f));
+            camera.orthographicSize = 6.25f;
+            camera.transform.position =
+                new Vector3(-0.65f, 11.25f, -12.75f);
+            camera.transform.LookAt(
+                new Vector3(-0.65f, 0.20f, 0.10f));
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(0.76f, 0.82f, 0.82f);
+            camera.backgroundColor =
+                new Color(0.74f, 0.81f, 0.83f);
 
-            RenderSettings.ambientLight = new Color(0.50f, 0.48f, 0.42f);
+            RenderSettings.ambientLight =
+                new Color(0.52f, 0.49f, 0.42f);
 
             var light = UnityEngine.Object.FindAnyObjectByType<Light>();
+
             if (light == null)
             {
                 var lightObject = new GameObject("Directional Light");
@@ -856,10 +1225,11 @@ namespace FrontierRail.Runtime
                 light.type = LightType.Directional;
             }
 
-            light.intensity = 1.18f;
-            light.color = new Color(1f, 0.91f, 0.76f);
+            light.intensity = 1.24f;
+            light.color = new Color(1f, 0.91f, 0.75f);
             light.shadows = LightShadows.Soft;
-            light.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
+            light.transform.rotation =
+                Quaternion.Euler(50f, -34f, 0f);
         }
     }
 }

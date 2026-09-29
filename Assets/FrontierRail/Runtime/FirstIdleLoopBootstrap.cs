@@ -7,7 +7,7 @@ namespace FrontierRail.Runtime
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
         {
-            if (Object.FindFirstObjectByType<FirstIdleLoopController>() != null)
+            if (Object.FindAnyObjectByType<FirstIdleLoopController>() != null)
             {
                 return;
             }

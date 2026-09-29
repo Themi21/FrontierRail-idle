@@ -83,7 +83,7 @@ Do not introduce a custom big-number implementation until actual progression ran
 
 ## FRI-2.1 — Frontier Valley Visual & UX Pass
 
-**Status:** implementation in progress.
+**Status:** implemented in stacked PR work; final validation continues together with FRI-2.2.
 
 Goal: make Frontier Valley look and read like an actual small railway tycoon before exposing it to external testers.
 
@@ -101,6 +101,31 @@ Add without expanding the economy scope:
 No paid art packs, new region, persistence, ads or store systems in this slice.
 
 **Gate:** a player can identify the three districts, understand the next action, see trains following believable routes, resolve bottlenecks, and describe the screen as a game rather than a test harness.
+
+---
+
+## FRI-2.2 — Frontier Valley Art Foundation
+
+**Status:** implementation in progress.
+
+Goal: close the largest gap between the functional prototype and the visual promise of the concept art without buying assets yet.
+
+Deliverables:
+
+- make Frontier Junction a clear main-town focal point rather than a set of anonymous destination blocks
+- give the town a station, town hall, shops/houses, water tower, roads, lamps and visible growth when later routes unlock
+- replace generic producer/destination blocks with recognizable Timber Camp, Iron Mine, Wheat Farm, Sawmill, Foundry and Freight Station silhouettes
+- improve steam locomotives with boiler/cab/stack/wheels and multiple freight cars
+- establish a reusable in-house procedural art palette/factory instead of scattering primitive creation and colours through the world view
+- add richer valley dressing: forest, mountain ridge, river, stone bridge, crop fields, fences, telegraph poles and trackside props
+- add small ambient motion such as windmill/headframe/sawmill motion and foundry smoke
+- preserve all deterministic FRI-2 gameplay/economy behavior
+
+Industrial Harbor and Alpine Railway remain later regions. They are not required to prove the quality bar for Frontier Valley, but this art foundation should make it possible to build them using the same reusable presentation building blocks.
+
+No paid art pack is required for this slice. If the in-house procedural result still cannot reach the desired quality bar after this gate, selected asset purchases can be evaluated deliberately rather than guessed upfront.
+
+**Gate:** Frontier Valley has a recognizable main town and distinct districts, the trains read as trains rather than blocks, the world feels intentionally composed, and the presentation is strong enough that the next art decision can be based on an actual screenshot rather than on the greybox.
 
 ---
 

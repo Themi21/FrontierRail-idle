@@ -4,7 +4,7 @@ This roadmap implements the locked PRD in small, testable slices.
 
 ## FRI-0 — Foundation
 
-**Status:** repository foundation merged; Unity project import still outstanding.
+**Status:** complete.
 
 Goal: a clean repository and a Unity project that can be safely iterated.
 
@@ -24,7 +24,7 @@ Deliverables:
 
 ## FRI-1 — First Idle Loop
 
-**Status:** implementation in progress.
+**Status:** complete.
 
 Goal: prove the core loop before building content, while establishing the smallest reliable simulation foundation.
 
